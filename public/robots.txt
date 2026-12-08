@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tatsuki.dev/sitemap-index.xml
+Sitemap: https://tatsuki.dev/math/sitemap.xml
