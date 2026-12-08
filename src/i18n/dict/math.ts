@@ -6,7 +6,7 @@ import type { Locale } from '../config';
 const ja = {
   title: 'Burgers 方程式の進行波解の安定性（卒業研究サイト）',
   description:
-    '北村健紀の卒業研究サイト。粘性 Burgers 方程式の進行波解（衝撃波層）の漸近安定性を、Hopf–Cole 変換による線形化を通じて精密に評価し、減衰率を具体値として書き下す。西原 (1985) を題材にした論文翻訳・講義ノート・卒業論文をまとめた数式サイト。',
+    '北村健紀の卒業研究サイト。粘性 Burgers 方程式の進行波解（衝撃波層）の漸近安定性を、Hopf–Cole 変換による線形化を通じて精密に評価し、減衰率を具体値として書き下す。西原 (1985) を題材にした講義ノート・卒業論文・参考文献の解説をまとめた数式サイト。',
   heading: 'Burgers 方程式の進行波解の安定性',
   badges: {
     thesis: '卒業研究',
@@ -16,12 +16,12 @@ const ja = {
   overview: {
     // rich
     intro:
-      '早稲田大学 教育学部 数学科での<strong>卒業研究</strong>を、論文翻訳・講義ノート・卒業論文として一つにまとめた数式サイト。題材は非線形偏微分方程式論の古典である',
+      '早稲田大学 教育学部 数学科での<strong>卒業研究</strong>を、講義ノート・卒業論文・参考文献の解説として一つにまとめた数式サイト。題材は非線形偏微分方程式論の古典である',
     // rich (language-independent citation)
     citation:
       "K. Nishihara, <em>A Note on the Stability of Travelling Wave Solutions of Burgers' Equation</em>, Japan J. Appl. Math. <strong>2</strong> (1985), 27–35.",
     // rich
-    body: "で、<strong>粘性 Burgers 方程式の進行波解（衝撃波層）が時間とともに安定であること</strong>を、 その<strong>減衰の速さまで含めて</strong>精密に示すのが主題。原論文の全訳に加え、行間を省かず結論まで導く卒業論文と、Hopf (1950)・Il'in–Oleinik (1960)・Gelfand (1959) など関連する古典論文の翻訳までを横断的に読めるよう構成した。",
+    body: "で、<strong>粘性 Burgers 方程式の進行波解（衝撃波層）が時間とともに安定であること</strong>を、 その<strong>減衰の速さまで含めて</strong>精密に示すのが主題。行間を省かず結論まで導く卒業論文（Lean 4 による形式化つき）を中心に、講義ノートと、Hopf (1950)・Il'in–Oleinik (1960)・Gelfand (1959) など関連する古典論文の解説・抜粋訳までを横断的に読めるよう構成した。",
   },
   math: {
     heading: '扱っている数学',
@@ -61,10 +61,11 @@ const ja = {
     heading: 'サイトの構成',
     // rich
     items: [
-      '• <strong>論文（日本語訳）</strong> — Nishihara (1985) 原論文の全訳ノート（全5節）',
+      '• <strong>原論文</strong> — Nishihara (1985) の構成と、各節を講義・卒業論文のどこで扱っているかの対応表',
       '• <strong>卒業論文</strong> — 結論まで省略なく導出した完全版（LaTeX で組んだ PDF も併設）',
       '• <strong>講義ノート</strong> — 概要と問題設定 / 摂動方程式の導出 / Hopf 変換による線形化 を回ごとに解説',
-      "• <strong>参考文献の翻訳</strong> — Hopf (1950)・Il'in–Oleinik (1960)・Gelfand (1959) ほか、原論文が引く古典の訳と原文 PDF",
+      "• <strong>参考文献の解説</strong> — Hopf (1950)・Il'in–Oleinik (1960)・Gelfand (1959) ほか、原論文が引く古典の解説と抜粋訳、原文へのリンク",
+      '• <strong>Lean 4 による形式化</strong> — 卒業論文の定理・命題を Lean 4 で証明し、依存グラフとともに表示',
     ],
   },
   tech: {
@@ -72,13 +73,13 @@ const ja = {
     // rich
     items: [
       '• <strong>KaTeX</strong> による数式組版と <strong>markdown-it</strong> での執筆で、論文レベルの数式を破綻なく表示',
-      '• 卒業論文・講義・補足ノートは公開し、翻訳資料と私用の裏ノートは <strong>AES-GCM でビルド前に暗号化</strong>。限定資料を開くときだけ Web Crypto API で復号し、既存のパスワード・保存済みログインを維持',
-      '• 開発時は平文 Markdown を直接読み込み、本番ビルドでは限定資料だけ暗号文を読み込む編集フローを構築',
+      '• ハッシュルータの SPA だが、ビルド時に公開ページごとに静的 HTML（本文・title・説明・正規 URL）と sitemap を書き出し、検索エンジンにページ単位で載るようにした',
+      '• 卒業論文の命題は Lean 4 の証明と結び付け、<code>sorry</code> のない宣言だけをカードとして本文に自動で差し込む',
     ],
   },
   access: {
     heading: '閲覧について',
-    body: '卒業論文・講義ノート・補足証明・可視化は、ログインなしで閲覧できます。原論文の翻訳と私用の裏ノートは限定公開で、これまでと同じパスワードを使用できます。',
+    body: 'すべてのページをログインなしで閲覧できます。原論文の全訳は載せていません（講義での引用と、参考文献の抜粋訳のみ）。',
     openSite: '数学ノートを開く',
   },
 };
@@ -89,7 +90,7 @@ const en: MathDict = {
   title:
     'Stability of Travelling Wave Solutions of the Burgers Equation (Graduation Research Site)',
   description:
-    "Tatsuki Kitamura's graduation research site. A rigorous estimate of the asymptotic stability of travelling wave solutions (shock layers) of the viscous Burgers equation via linearisation by the Hopf–Cole transformation, with the exponential decay rate written down as an explicit value. A maths site collecting a paper translation, lecture notes and the graduation thesis, based on Nishihara (1985).",
+    "Tatsuki Kitamura's graduation research site. A rigorous estimate of the asymptotic stability of travelling wave solutions (shock layers) of the viscous Burgers equation via linearisation by the Hopf–Cole transformation, with the exponential decay rate written down as an explicit value. A maths site collecting lecture notes, the graduation thesis and commentaries on the references, based on Nishihara (1985).",
   heading: 'Stability of Travelling Wave Solutions of the Burgers Equation',
   badges: {
     thesis: 'Graduation research',
@@ -98,10 +99,10 @@ const en: MathDict = {
   period: 'May 2026 — present (personal project / graduation research)',
   overview: {
     intro:
-      'A maths site that brings together my <strong>graduation research</strong> in the Department of Mathematics, School of Education, Waseda University, as a paper translation, lecture notes and a graduation thesis. The subject is a classic of nonlinear partial differential equation theory:',
+      'A maths site that brings together my <strong>graduation research</strong> in the Department of Mathematics, School of Education, Waseda University, as lecture notes, a graduation thesis and commentaries on the references. The subject is a classic of nonlinear partial differential equation theory:',
     citation:
       "K. Nishihara, <em>A Note on the Stability of Travelling Wave Solutions of Burgers' Equation</em>, Japan J. Appl. Math. <strong>2</strong> (1985), 27–35.",
-    body: "Its main theme is to show rigorously that <strong>travelling wave solutions (shock layers) of the viscous Burgers equation are stable in time</strong>, <strong>including how fast perturbations decay</strong>. Alongside a full translation of the original paper, the site contains a graduation thesis that carries the argument through to its conclusion without skipping any steps, and translations of related classical papers such as Hopf (1950), Il'in–Oleinik (1960) and Gelfand (1959), all arranged so that they can be read side by side.",
+    body: "Its main theme is to show rigorously that <strong>travelling wave solutions (shock layers) of the viscous Burgers equation are stable in time</strong>, <strong>including how fast perturbations decay</strong>. At its centre is a graduation thesis that carries the argument through to its conclusion without skipping any steps (with a Lean 4 formalisation), alongside lecture notes and commentaries with excerpt translations of related classical papers such as Hopf (1950), Il'in–Oleinik (1960) and Gelfand (1959), all arranged so that they can be read side by side.",
   },
   math: {
     heading: 'The mathematics',
@@ -136,23 +137,24 @@ const en: MathDict = {
   structure: {
     heading: 'Site contents',
     items: [
-      '• <strong>Paper (Japanese translation)</strong> — a complete translated commentary on the original Nishihara (1985) paper (all 5 sections)',
+      '• <strong>Original paper</strong> — the structure of Nishihara (1985) and where each section is covered in the lectures and the thesis',
       '• <strong>Graduation thesis</strong> — the full version, derived through to the conclusion with nothing omitted (a PDF typeset in LaTeX is also provided)',
       '• <strong>Lecture notes</strong> — overview and problem setting / derivation of the perturbation equation / linearisation by the Hopf transformation, explained session by session',
-      "• <strong>Translations of references</strong> — Hopf (1950), Il'in–Oleinik (1960), Gelfand (1959) and other classics cited by the paper, with translations and the original PDFs",
+      "• <strong>Commentaries on references</strong> — Hopf (1950), Il'in–Oleinik (1960), Gelfand (1959) and other classics cited by the paper, with excerpt translations and links to the originals",
+      '• <strong>Lean 4 formalisation</strong> — theorems and propositions of the thesis proved in Lean 4, shown with a dependency graph',
     ],
   },
   tech: {
     heading: 'Tech stack and implementation notes',
     items: [
       '• Equations typeset with <strong>KaTeX</strong> and written in <strong>markdown-it</strong>, so paper-grade mathematics renders without breaking',
-      '• The thesis, lectures and supplementary notes are public. Translations and private notes are <strong>encrypted with AES-GCM before the build</strong> and decrypted with the Web Crypto API when opened, preserving existing passwords and saved logins',
-      '• Development loads plain-text Markdown directly; production loads encrypted content only for restricted materials',
+      '• A hash-routed SPA that writes a static HTML page (body, title, description, canonical URL) for every public page and a sitemap at build time, so each page can be indexed by search engines',
+      '• Propositions in the thesis are linked to Lean 4 proofs; only declarations without <code>sorry</code> are inserted into the text as cards',
     ],
   },
   access: {
     heading: 'Access',
-    body: 'The thesis, lecture notes, detailed proofs and visualisations are available without logging in. Paper translations and private notes remain restricted, with the same password as before.',
+    body: 'All pages are available without logging in. The site does not include a full translation of the original paper (only quotations in the lectures and excerpt translations of the references).',
     openSite: 'Open the maths notes',
   },
 };
@@ -160,7 +162,7 @@ const en: MathDict = {
 const zh: MathDict = {
   title: 'Burgers 方程行波解的稳定性（毕业研究网站）',
   description:
-    '北村健纪的毕业研究网站。通过 Hopf–Cole 变换进行线性化，精确评估黏性 Burgers 方程行波解（激波层）的渐近稳定性，并将指数衰减率写成具体数值。以西原 (1985) 为题材，汇集论文翻译、讲义笔记与毕业论文的数学网站。',
+    '北村健纪的毕业研究网站。通过 Hopf–Cole 变换进行线性化，精确评估黏性 Burgers 方程行波解（激波层）的渐近稳定性，并将指数衰减率写成具体数值。以西原 (1985) 为题材，汇集讲义笔记、毕业论文与参考文献解说的数学网站。',
   heading: 'Burgers 方程行波解的稳定性',
   badges: {
     thesis: '毕业研究',
@@ -169,10 +171,10 @@ const zh: MathDict = {
   period: '2026年5月〜至今（个人开发・毕业研究）',
   overview: {
     intro:
-      '将我在早稻田大学教育学部数学系的<strong>毕业研究</strong>整理为论文翻译、讲义笔记和毕业论文的数学网站。题材是非线性偏微分方程理论中的经典文献：',
+      '将我在早稻田大学教育学部数学系的<strong>毕业研究</strong>整理为讲义笔记、毕业论文和参考文献解说的数学网站。题材是非线性偏微分方程理论中的经典文献：',
     citation:
       "K. Nishihara, <em>A Note on the Stability of Travelling Wave Solutions of Burgers' Equation</em>, Japan J. Appl. Math. <strong>2</strong> (1985), 27–35.",
-    body: "其主题是精确地证明<strong>黏性 Burgers 方程的行波解（激波层）随时间保持稳定</strong>，并且<strong>连衰减速度也一并给出</strong>。除原论文的全文翻译外，还包括不省略推导细节、一直推到结论的毕业论文，以及 Hopf (1950)、Il'in–Oleinik (1960)、Gelfand (1959) 等相关经典论文的翻译，构成一个可以交叉阅读的整体。",
+    body: "其主题是精确地证明<strong>黏性 Burgers 方程的行波解（激波层）随时间保持稳定</strong>，并且<strong>连衰减速度也一并给出</strong>。以不省略推导细节、一直推到结论的毕业论文（附 Lean 4 形式化）为中心，还包括讲义笔记，以及 Hopf (1950)、Il'in–Oleinik (1960)、Gelfand (1959) 等相关经典论文的解说与节选翻译，构成一个可以交叉阅读的整体。",
   },
   math: {
     heading: '涉及的数学',
@@ -205,23 +207,24 @@ const zh: MathDict = {
   structure: {
     heading: '网站构成',
     items: [
-      '• <strong>论文（日文翻译）</strong> — Nishihara (1985) 原论文的全译笔记（全 5 节）',
+      '• <strong>原论文</strong> — Nishihara (1985) 的结构，以及各节在讲义和毕业论文中的对应位置',
       '• <strong>毕业论文</strong> — 不省略任何推导、一直推到结论的完整版（另附 LaTeX 排版的 PDF）',
       '• <strong>讲义笔记</strong> — 按讲次讲解概要与问题设定 / 扰动方程的推导 / Hopf 变换的线性化',
-      "• <strong>参考文献翻译</strong> — Hopf (1950)、Il'in–Oleinik (1960)、Gelfand (1959) 等原论文引用的经典文献的译文与原文 PDF",
+      "• <strong>参考文献解说</strong> — Hopf (1950)、Il'in–Oleinik (1960)、Gelfand (1959) 等原论文引用的经典文献的解说、节选翻译与原文链接",
+      '• <strong>Lean 4 形式化</strong> — 用 Lean 4 证明毕业论文中的定理与命题，并附依赖关系图',
     ],
   },
   tech: {
     heading: '使用技术与实现上的巧思',
     items: [
       '• 用 <strong>KaTeX</strong> 排版公式、用 <strong>markdown-it</strong> 撰写，论文级别的数学公式也能完整无误地显示',
-      '• 毕业论文、讲义与补充笔记公开。翻译资料与私人笔记<strong>在构建前用 AES-GCM 加密</strong>，打开限定资料时通过 Web Crypto API 解密，保留原有密码与已保存的登录信息',
-      '• 开发时直接读取明文 Markdown，生产构建时仅限定资料通过密文读取',
+      '• 虽然是哈希路由的 SPA，但在构建时为每个公开页面生成静态 HTML（正文、title、描述、规范 URL）和 sitemap，使每个页面都能被搜索引擎收录',
+      '• 毕业论文中的命题与 Lean 4 的证明相连，只有不含 <code>sorry</code> 的声明才会作为卡片自动插入正文',
     ],
   },
   access: {
     heading: '关于阅览',
-    body: '毕业论文、讲义笔记、详细证明与可视化无需登录即可阅读。原论文翻译与私人笔记仍限定公开，可使用原有密码。',
+    body: '所有页面无需登录即可阅读。网站不收录原论文的全文翻译（仅有讲义中的引用和参考文献的节选翻译）。',
     openSite: '打开数学笔记',
   },
 };
@@ -229,7 +232,7 @@ const zh: MathDict = {
 const ko: MathDict = {
   title: 'Burgers 방정식 진행파 해의 안정성 (졸업 연구 사이트)',
   description:
-    '키타무라 타츠키의 졸업 연구 사이트. 점성 Burgers 방정식의 진행파 해(충격파층)의 점근 안정성을 Hopf–Cole 변환에 의한 선형화를 통해 정밀하게 평가하고, 지수 감쇠율을 구체적인 값으로 써 내려간다. 니시하라 (1985)를 소재로 논문 번역·강의 노트·졸업 논문을 정리한 수식 사이트.',
+    '키타무라 타츠키의 졸업 연구 사이트. 점성 Burgers 방정식의 진행파 해(충격파층)의 점근 안정성을 Hopf–Cole 변환에 의한 선형화를 통해 정밀하게 평가하고, 지수 감쇠율을 구체적인 값으로 써 내려간다. 니시하라 (1985)를 소재로 강의 노트·졸업 논문·참고문헌 해설을 정리한 수식 사이트.',
   heading: 'Burgers 방정식 진행파 해의 안정성',
   badges: {
     thesis: '졸업 연구',
@@ -238,10 +241,10 @@ const ko: MathDict = {
   period: '2026년 5월〜현재 (개인 개발·졸업 연구)',
   overview: {
     intro:
-      '와세다대학교 교육학부 수학과에서의 <strong>졸업 연구</strong>를 논문 번역·강의 노트·졸업 논문으로 한데 정리한 수식 사이트. 소재는 비선형 편미분방정식론의 고전인 다음 논문이다.',
+      '와세다대학교 교육학부 수학과에서의 <strong>졸업 연구</strong>를 강의 노트·졸업 논문·참고문헌 해설로 한데 정리한 수식 사이트. 소재는 비선형 편미분방정식론의 고전인 다음 논문이다.',
     citation:
       "K. Nishihara, <em>A Note on the Stability of Travelling Wave Solutions of Burgers' Equation</em>, Japan J. Appl. Math. <strong>2</strong> (1985), 27–35.",
-    body: "이 논문의 주제는 <strong>점성 Burgers 방정식의 진행파 해(충격파층)가 시간에 따라 안정적이라는 것</strong>을 <strong>감쇠 속도까지 포함하여</strong> 정밀하게 보이는 것이다. 원논문의 전문 번역에 더해, 행간을 생략하지 않고 결론까지 이끌어 내는 졸업 논문과 Hopf (1950)·Il'in–Oleinik (1960)·Gelfand (1959) 등 관련 고전 논문의 번역까지 함께 읽을 수 있도록 구성했다.",
+    body: "이 논문의 주제는 <strong>점성 Burgers 방정식의 진행파 해(충격파층)가 시간에 따라 안정적이라는 것</strong>을 <strong>감쇠 속도까지 포함하여</strong> 정밀하게 보이는 것이다. 행간을 생략하지 않고 결론까지 이끌어 내는 졸업 논문(Lean 4 형식화 포함)을 중심으로, 강의 노트와 Hopf (1950)·Il'in–Oleinik (1960)·Gelfand (1959) 등 관련 고전 논문의 해설·발췌 번역까지 함께 읽을 수 있도록 구성했다.",
   },
   math: {
     heading: '다루는 수학',
@@ -275,23 +278,24 @@ const ko: MathDict = {
   structure: {
     heading: '사이트 구성',
     items: [
-      '• <strong>논문(일본어 번역)</strong> — Nishihara (1985) 원논문의 전문 번역 노트(전 5절)',
+      '• <strong>원논문</strong> — Nishihara (1985)의 구성과, 각 절을 강의·졸업 논문의 어디에서 다루는지의 대응표',
       '• <strong>졸업 논문</strong> — 결론까지 생략 없이 유도한 완전판(LaTeX로 조판한 PDF도 함께 제공)',
       '• <strong>강의 노트</strong> — 개요와 문제 설정 / 섭동 방정식의 유도 / Hopf 변환에 의한 선형화를 회차별로 해설',
-      "• <strong>참고문헌 번역</strong> — Hopf (1950)·Il'in–Oleinik (1960)·Gelfand (1959) 등 원논문이 인용하는 고전의 번역과 원문 PDF",
+      "• <strong>참고문헌 해설</strong> — Hopf (1950)·Il'in–Oleinik (1960)·Gelfand (1959) 등 원논문이 인용하는 고전의 해설과 발췌 번역, 원문 링크",
+      '• <strong>Lean 4 형식화</strong> — 졸업 논문의 정리·명제를 Lean 4로 증명하고 의존 그래프와 함께 표시',
     ],
   },
   tech: {
     heading: '사용 기술과 구현상의 고민',
     items: [
       '• <strong>KaTeX</strong>에 의한 수식 조판과 <strong>markdown-it</strong>을 이용한 집필로, 논문 수준의 수식을 깨짐 없이 표시',
-      '• 졸업 논문·강의·보충 노트는 공개하고, 번역 자료와 개인 노트는 <strong>빌드 전에 AES-GCM으로 암호화</strong>. 한정 자료를 열 때만 Web Crypto API로 복호화하며 기존 비밀번호와 저장된 로그인 정보를 유지',
-      '• 개발 시에는 평문 Markdown을 직접 읽고, 프로덕션에서는 한정 자료만 암호문으로 읽는 편집 플로를 구축',
+      '• 해시 라우터 SPA이지만, 빌드 시 공개 페이지마다 정적 HTML(본문·title·설명·정규 URL)과 sitemap을 생성해 페이지 단위로 검색 엔진에 실리도록 함',
+      '• 졸업 논문의 명제를 Lean 4 증명과 연결하고, <code>sorry</code>가 없는 선언만 카드로 본문에 자동 삽입',
     ],
   },
   access: {
     heading: '열람 안내',
-    body: '졸업 논문·강의 노트·상세한 증명·시각화는 로그인 없이 읽을 수 있습니다. 원논문 번역과 개인 노트는 한정 공개이며 기존과 같은 비밀번호를 사용할 수 있습니다.',
+    body: '모든 페이지를 로그인 없이 읽을 수 있습니다. 원논문의 전문 번역은 싣지 않습니다(강의에서의 인용과 참고문헌의 발췌 번역만).',
     openSite: '수학 노트 열기',
   },
 };
