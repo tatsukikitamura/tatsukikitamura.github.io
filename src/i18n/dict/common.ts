@@ -11,6 +11,7 @@ const ja = {
   },
   menuOpen: 'メニューを開く',
   language: '言語',
+  toggleTheme: 'テーマを切り替え',
   footer: {
     rights: 'All rights reserved.',
     request: 'Request',
@@ -23,8 +24,6 @@ const ja = {
   overview: '概要',
   techStack: '使用技術',
   links: 'リンク',
-  learnings: '学び',
-  outcomes: '成果',
   demoClosed: '※ デモサイトは現在公開を終了しています',
   closed: '公開終了',
   notFound: {
@@ -47,6 +46,7 @@ const en: CommonDict = {
   },
   menuOpen: 'Open menu',
   language: 'Language',
+  toggleTheme: 'Toggle theme',
   footer: {
     rights: 'All rights reserved.',
     request: 'Request',
@@ -59,8 +59,6 @@ const en: CommonDict = {
   overview: 'Overview',
   techStack: 'Tech stack',
   links: 'Links',
-  learnings: 'What I learned',
-  outcomes: 'Outcome',
   demoClosed: '* The demo site is no longer available.',
   closed: 'Discontinued',
   notFound: {
@@ -81,6 +79,7 @@ const zh: CommonDict = {
   },
   menuOpen: '打开菜单',
   language: '语言',
+  toggleTheme: '切换主题',
   footer: {
     rights: '版权所有。',
     request: '委托',
@@ -93,8 +92,6 @@ const zh: CommonDict = {
   overview: '概述',
   techStack: '使用技术',
   links: '链接',
-  learnings: '收获',
-  outcomes: '成果',
   demoClosed: '※ 演示站点目前已停止公开',
   closed: '已下线',
   notFound: {
@@ -115,6 +112,7 @@ const ko: CommonDict = {
   },
   menuOpen: '메뉴 열기',
   language: '언어',
+  toggleTheme: '테마 전환',
   footer: {
     rights: 'All rights reserved.',
     request: '의뢰',
@@ -127,8 +125,6 @@ const ko: CommonDict = {
   overview: '개요',
   techStack: '사용 기술',
   links: '링크',
-  learnings: '배운 점',
-  outcomes: '성과',
   demoClosed: '※ 데모 사이트는 현재 공개를 종료했습니다',
   closed: '공개 종료',
   notFound: {

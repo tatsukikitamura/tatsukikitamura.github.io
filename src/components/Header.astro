@@ -1,5 +1,6 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { localizePath, stripLocale } from '../i18n';
 import common from '../i18n/dict/common';
 
@@ -15,11 +16,13 @@ const navItems = [
 ];
 ---
 
-<nav class="fixed top-0 right-0 left-0 z-50 border-b border-gray-200 bg-white">
+<nav
+  class="fixed top-0 right-0 left-0 z-50 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950"
+>
   <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
     <a
       href={l('/')}
-      class="text-lg font-bold tracking-tight text-gray-900 transition-colors hover:text-[#0a66c2]"
+      class="text-lg font-bold tracking-tight text-gray-900 transition-colors hover:text-[#0a66c2] dark:text-gray-100 dark:hover:text-[#4d9de0]"
     >
       tatsuki.dev
     </a>
@@ -30,7 +33,7 @@ const navItems = [
           <li>
             <a
               href={l(item.to)}
-              class="text-sm text-gray-600 transition-colors hover:text-[#0a66c2]"
+              class="text-sm text-gray-600 transition-colors hover:text-[#0a66c2] dark:text-gray-400 dark:hover:text-[#4d9de0]"
               aria-current={pathname === item.to ? 'page' : undefined}
             >
               {item.label}
@@ -47,17 +50,19 @@ const navItems = [
           {t.nav.request}
         </a>
       </li>
-      <li class="border-l border-gray-200 pl-2">
+      <li class="flex items-center gap-2 border-l border-gray-200 pl-2 dark:border-gray-800">
+        <ThemeToggle label={t.toggleTheme} />
         <LanguageSwitcher />
       </li>
     </ul>
 
     <div class="flex items-center gap-3 md:hidden">
+      <ThemeToggle label={t.toggleTheme} />
       <LanguageSwitcher />
       <button
         id="header-menu-toggle"
         type="button"
-        class="p-2 text-gray-600 hover:text-gray-900"
+        class="p-2 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
         aria-label={t.menuOpen}
         aria-expanded="false"
         aria-controls="header-mobile-menu"
@@ -73,14 +78,17 @@ const navItems = [
     </div>
   </div>
 
-  <div id="header-mobile-menu" class="hidden border-t border-gray-100 bg-white md:hidden">
+  <div
+    id="header-mobile-menu"
+    class="hidden border-t border-gray-100 bg-white md:hidden dark:border-gray-800 dark:bg-gray-950"
+  >
     <ul class="space-y-4 px-6 py-4">
       {
         navItems.map((item) => (
           <li>
             <a
               href={l(item.to)}
-              class="block text-sm text-gray-600 transition-colors hover:text-[#0a66c2]"
+              class="block text-sm text-gray-600 transition-colors hover:text-[#0a66c2] dark:text-gray-400 dark:hover:text-[#4d9de0]"
               aria-current={pathname === item.to ? 'page' : undefined}
             >
               {item.label}
@@ -91,7 +99,7 @@ const navItems = [
       <li>
         <a
           href={l('/contact')}
-          class="block text-sm text-gray-600 transition-colors hover:text-[#0a66c2]"
+          class="block text-sm text-gray-600 transition-colors hover:text-[#0a66c2] dark:text-gray-400 dark:hover:text-[#4d9de0]"
         >
           {t.nav.request}
         </a>

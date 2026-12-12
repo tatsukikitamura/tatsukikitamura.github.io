@@ -10,7 +10,7 @@ const ja = {
   period: '2026年4月〜現在（チーム開発）',
   frameTitle: 'Yamatomo Web版（ライブサイト）',
   overviewHtml:
-    '登山者同士がオンラインで繋がり、山ごとのコミュニティで交流できるサービス。<strong>iOSアプリ（SwiftUI + Firebase）</strong>と<strong>Web版（React + Firebase）</strong>を並行して開発し、同じバックエンド上で同等の体験を提供している。コミュニティ・チャット・山マップ・ベースキャンプ（山ごとの固定チャンネル）など、登山に特化した複数の機能を持つ。',
+    '登山者向けのコミュニティアプリ。<strong>iOSアプリ（SwiftUI + Firebase）</strong>と<strong>Web版（React + Firebase）</strong>を並行して開発していて、どちらからでも同じ機能を使えるように同じバックエンドにつないでいる。機能はコミュニティ、チャット、山マップ、ベースキャンプ（山ごとの固定チャンネル）など。',
   stack: {
     ios: 'iOSアプリ',
     web: 'Web版',
@@ -38,7 +38,7 @@ const ja = {
   },
   role: {
     heading: '役割',
-    body: 'チームでの開発に参加し、iOSアプリ / Web版の機能実装を担当。Firestore のデータ設計や、iOS と Web の双方で一貫した体験を提供するための共通仕様の整備にも関わっている。',
+    body: 'チーム開発で、iOSアプリとWeb版の機能実装を担当している。iOS と Web で動きをそろえるために、Firestore のデータ設計と共通仕様の整理にも関わっている。',
   },
   officialSite: '公式サイト',
 };
@@ -53,7 +53,7 @@ const en: YamatomoDict = {
   period: 'Apr 2026 — present (team project)',
   frameTitle: 'Yamatomo web version (live site)',
   overviewHtml:
-    'A service where hikers connect online and interact in per-mountain communities. The <strong>iOS app (SwiftUI + Firebase)</strong> and the <strong>web version (React + Firebase)</strong> are developed in parallel and deliver the same experience on a shared backend. It offers several hiking-specific features, including communities, chat, a mountain map and base camps (a fixed channel for each mountain).',
+    'A community app for hikers. I’m building the <strong>iOS app (SwiftUI + Firebase)</strong> and the <strong>web app (React + Firebase)</strong> in parallel, and both connect to the same backend so every feature works on either. Features include communities, chat, a mountain map and Base Camp (a fixed channel for each mountain).',
   stack: {
     ios: 'iOS app',
     web: 'Web version',
@@ -81,7 +81,7 @@ const en: YamatomoDict = {
   },
   role: {
     heading: 'My role',
-    body: 'I work as part of the team implementing features for both the iOS app and the web version. I am also involved in designing the Firestore data model and maintaining the shared specifications that keep the iOS and web experiences consistent.',
+    body: 'I implement features in the iOS and web apps as part of the team. To keep the two behaving the same, I also work on the Firestore data design and the shared spec.',
   },
   officialSite: 'Official site',
 };
@@ -94,7 +94,7 @@ const zh: YamatomoDict = {
   period: '2026年4月〜至今（团队开发）',
   frameTitle: 'Yamatomo Web 版（在线站点）',
   overviewHtml:
-    '让登山者在线上相互连接、在各座山的社区中交流的服务。<strong>iOS 应用（SwiftUI + Firebase）</strong>与<strong>Web 版（React + Firebase）</strong>并行开发，在同一后端上提供同等的体验。拥有社区、聊天、山地地图、大本营（每座山的固定频道）等多项登山专属功能。',
+    '面向登山者的社区应用。<strong>iOS 应用（SwiftUI + Firebase）</strong>和<strong>Web 版（React + Firebase）</strong>并行开发，两者连接同一个后端，所以在哪一端都能使用相同的功能。功能包括社区、聊天、山地地图和 Base Camp（每座山的固定频道）等。',
   stack: {
     ios: 'iOS 应用',
     web: 'Web 版',
@@ -122,7 +122,7 @@ const zh: YamatomoDict = {
   },
   role: {
     heading: '职责',
-    body: '作为团队成员参与开发，负责 iOS 应用 / Web 版的功能实现。同时参与 Firestore 的数据设计，以及为在 iOS 与 Web 双端提供一致体验而制定的通用规范。',
+    body: '在团队中负责 iOS 应用和 Web 版的功能实现。为了让两端的行为保持一致，也参与 Firestore 的数据设计和共通规格的整理。',
   },
   officialSite: '官方网站',
 };
@@ -135,7 +135,7 @@ const ko: YamatomoDict = {
   period: '2026년 4월〜현재 (팀 개발)',
   frameTitle: 'Yamatomo 웹 버전 (라이브 사이트)',
   overviewHtml:
-    '등산객들이 온라인으로 연결되어 산별 커뮤니티에서 교류할 수 있는 서비스. <strong>iOS 앱(SwiftUI + Firebase)</strong>과 <strong>웹 버전(React + Firebase)</strong>을 병행 개발하여 같은 백엔드 위에서 동일한 경험을 제공하고 있다. 커뮤니티·채팅·산 지도·베이스캠프(산별 고정 채널) 등 등산에 특화된 여러 기능을 갖추고 있다.',
+    '등산자를 위한 커뮤니티 앱. <strong>iOS 앱(SwiftUI + Firebase)</strong>과 <strong>웹(React + Firebase)</strong>을 병행 개발하고 있으며, 어느 쪽에서든 같은 기능을 쓸 수 있도록 같은 백엔드에 연결했다. 커뮤니티, 채팅, 산 지도, 베이스캠프(산마다 있는 고정 채널) 등의 기능이 있다.',
   stack: {
     ios: 'iOS 앱',
     web: '웹 버전',
@@ -163,7 +163,7 @@ const ko: YamatomoDict = {
   },
   role: {
     heading: '역할',
-    body: '팀 개발에 참여하여 iOS 앱 / 웹 버전의 기능 구현을 담당. Firestore 데이터 설계와, iOS와 웹 양쪽에서 일관된 경험을 제공하기 위한 공통 사양 정비에도 관여하고 있다.',
+    body: '팀에서 iOS 앱과 웹의 기능 구현을 맡고 있다. iOS와 웹의 동작을 맞추기 위해 Firestore 데이터 설계와 공통 사양 정리에도 참여하고 있다.',
   },
   officialSite: '공식 사이트',
 };

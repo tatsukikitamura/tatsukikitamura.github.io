@@ -43,7 +43,7 @@ export default function RoleTyper({ roles = DEFAULT_ROLES }: Props) {
   }, [partial, phase, idx, roles]);
 
   return (
-    <span className="inline-flex min-w-[200px] items-center border-b border-[#0a66c2]/30 pb-0.5 font-semibold text-[#0a66c2] sm:min-w-[260px]">
+    <span className="inline-flex min-w-[200px] items-center border-b border-[#0a66c2]/30 pb-0.5 font-semibold text-[#0a66c2] sm:min-w-[260px] dark:border-[#4d9de0]/30 dark:text-[#4d9de0]">
       {'​'}
       {partial}
       <span className="cursor-blink ml-0.5 inline-block h-[18px] w-2 bg-[#0a66c2]" />

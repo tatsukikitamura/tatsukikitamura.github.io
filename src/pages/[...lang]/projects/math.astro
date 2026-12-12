@@ -24,11 +24,14 @@ const D = (s: string) => katex.renderToString(s, { displayMode: true, throwOnErr
 const rich = (s: string) => s.replace(/\$([^$]+)\$/g, (_, tex: string) => `<span>${M(tex)}</span>`);
 
 const TECHS = [
-  { name: 'TypeScript', cls: 'bg-blue-50 text-blue-700' },
-  { name: 'Vite', cls: 'bg-purple-50 text-purple-700' },
-  { name: 'KaTeX', cls: 'bg-emerald-50 text-emerald-700' },
-  { name: 'markdown-it', cls: 'bg-gray-100 text-gray-700' },
-  { name: 'Lean 4', cls: 'bg-amber-50 text-amber-700' },
+  { name: 'TypeScript', cls: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300' },
+  { name: 'Vite', cls: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300' },
+  {
+    name: 'KaTeX',
+    cls: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300',
+  },
+  { name: 'markdown-it', cls: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300' },
+  { name: 'Lean 4', cls: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300' },
 ];
 ---
 
@@ -41,14 +44,18 @@ const TECHS = [
         <h1 class="text-3xl font-bold tracking-tight md:text-4xl">
           {t.heading}
         </h1>
-        <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">
+        <span
+          class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
+        >
           {t.badges.thesis}
         </span>
-        <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-800">
+        <span
+          class="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-800 dark:bg-blue-900/40 dark:text-blue-300"
+        >
           {t.badges.public}
         </span>
       </div>
-      <p class="mt-2 text-gray-500">{t.period}</p>
+      <p class="mt-2 text-gray-500 dark:text-gray-400">{t.period}</p>
       <a
         href={mathSiteUrl}
         target="_blank"
@@ -60,22 +67,31 @@ const TECHS = [
     </div>
 
     <section
-      class="animate-fade-in-up animation-delay-100 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0"
+      class="animate-fade-in-up animation-delay-100 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0 dark:border-gray-800 dark:bg-gray-950"
     >
       <h2 class="mb-4 text-xl font-bold tracking-tight">{c.overview}</h2>
-      <p class="mb-4 leading-relaxed text-gray-600" set:html={rich(t.overview.intro)} />
-      <p class="mb-4 text-sm leading-relaxed text-gray-600" set:html={t.overview.citation} />
-      <p class="leading-relaxed text-gray-600" set:html={rich(t.overview.body)} />
+      <p
+        class="mb-4 leading-relaxed text-gray-600 dark:text-gray-400"
+        set:html={rich(t.overview.intro)}
+      />
+      <p
+        class="mb-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400"
+        set:html={t.overview.citation}
+      />
+      <p
+        class="leading-relaxed text-gray-600 dark:text-gray-400"
+        set:html={rich(t.overview.body)}
+      />
     </section>
 
     <section
-      class="animate-fade-in-up animation-delay-200 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0"
+      class="animate-fade-in-up animation-delay-200 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0 dark:border-gray-800 dark:bg-gray-950"
     >
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.math.heading}</h2>
 
-      <div class="space-y-6 text-gray-600">
+      <div class="space-y-6 text-gray-600 dark:text-gray-400">
         <div>
-          <h3 class="mb-2 font-bold text-gray-900">{t.math.target.heading}</h3>
+          <h3 class="mb-2 font-bold text-gray-900 dark:text-gray-100">{t.math.target.heading}</h3>
           <p class="mb-3 text-sm">
             {t.math.target.intro}
           </p>
@@ -89,7 +105,7 @@ const TECHS = [
         </div>
 
         <div>
-          <h3 class="mb-2 font-bold text-gray-900">{t.math.wave.heading}</h3>
+          <h3 class="mb-2 font-bold text-gray-900 dark:text-gray-100">{t.math.wave.heading}</h3>
           <p class="mb-3 text-sm" set:html={rich(t.math.wave.body)} />
           <div
             class="space-y-2 overflow-x-auto rounded-2xl bg-gray-900 px-5 py-4 text-center text-gray-100"
@@ -104,12 +120,16 @@ const TECHS = [
         </div>
 
         <div>
-          <h3 class="mb-2 font-bold text-gray-900">{t.math.stability.heading}</h3>
+          <h3 class="mb-2 font-bold text-gray-900 dark:text-gray-100">
+            {t.math.stability.heading}
+          </h3>
           <p class="mb-3 text-sm" set:html={rich(t.math.stability.body)} />
         </div>
 
         <div>
-          <h3 class="mb-2 font-bold text-gray-900">{t.math.conclusion.heading}</h3>
+          <h3 class="mb-2 font-bold text-gray-900 dark:text-gray-100">
+            {t.math.conclusion.heading}
+          </h3>
           <p class="mb-3 text-sm" set:html={rich(t.math.conclusion.body)} />
           <div
             class="overflow-x-auto rounded-2xl bg-gray-900 px-5 py-4 text-center text-gray-100"
@@ -122,25 +142,25 @@ const TECHS = [
     </section>
 
     <section
-      class="animate-fade-in-up animation-delay-300 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0"
+      class="animate-fade-in-up animation-delay-300 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0 dark:border-gray-800 dark:bg-gray-950"
     >
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.points.heading}</h2>
-      <div class="space-y-4 text-sm text-gray-600">
+      <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
         {t.points.paragraphs.map((p) => <p set:html={rich(p)} />)}
       </div>
     </section>
 
     <section
-      class="animate-fade-in-up animation-delay-400 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0"
+      class="animate-fade-in-up animation-delay-400 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0 dark:border-gray-800 dark:bg-gray-950"
     >
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.structure.heading}</h2>
-      <ul class="space-y-2 text-sm text-gray-600">
+      <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
         {t.structure.items.map((item) => <li set:html={rich(item)} />)}
       </ul>
     </section>
 
     <section
-      class="animate-fade-in-up animation-delay-400 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0"
+      class="animate-fade-in-up animation-delay-400 mb-6 rounded-3xl border border-gray-200 bg-white p-8 opacity-0 dark:border-gray-800 dark:bg-gray-950"
     >
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.tech.heading}</h2>
       <div class="mb-5 flex flex-wrap gap-2">
@@ -158,7 +178,7 @@ const TECHS = [
           })
         }
       </div>
-      <ul class="space-y-2 text-sm text-gray-600">
+      <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
         {t.tech.items.map((item) => <li set:html={rich(item)} />)}
       </ul>
     </section>
@@ -174,7 +194,7 @@ const TECHS = [
         href={mathSiteUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 transition-colors hover:bg-white/20"
+        class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 transition-colors hover:bg-white/20 dark:bg-gray-950/10 dark:hover:bg-gray-950/20"
       >
         {t.access.openSite}
       </a>

@@ -506,12 +506,12 @@ export default function ProblemTerminal({ locale = 'ja' }: Props) {
 
   return (
     <>
-      <div className="mb-4 font-mono text-[11px] tracking-wide text-gray-500">
+      <div className="mb-4 font-mono text-[11px] tracking-wide text-gray-500 dark:text-gray-400">
         Problem {current.id} / {PROBLEMS.length} — solved: {solved.size}
       </div>
 
       <div
-        className="animate-fade-in animation-delay-100 overflow-hidden rounded-xl border border-gray-300 bg-[#1e1e1e] shadow-2xl"
+        className="animate-fade-in animation-delay-100 overflow-hidden rounded-xl border border-gray-300 bg-[#1e1e1e] shadow-2xl dark:border-gray-700"
         onClick={() => inputRef.current?.focus()}
       >
         <div className="flex items-center gap-2 border-b border-black/40 bg-gradient-to-b from-[#3a3a3a] to-[#2a2a2a] px-4 py-2.5">
@@ -546,7 +546,7 @@ export default function ProblemTerminal({ locale = 'ja' }: Props) {
             <span className="mr-2 shrink-0 text-[#28c840]">{PROMPT}</span>
             <span className="relative flex-1">
               <span className="whitespace-pre">{input}</span>
-              <span className="cursor-blink inline-block h-[14px] w-[7px] translate-y-[1px] bg-gray-100 align-middle" />
+              <span className="cursor-blink inline-block h-[14px] w-[7px] translate-y-[1px] bg-gray-100 align-middle dark:bg-gray-800" />
             </span>
           </div>
 
@@ -568,25 +568,25 @@ export default function ProblemTerminal({ locale = 'ja' }: Props) {
       {showCelebration && (
         <section ref={celebrationRef} className="animate-fade-in-up mt-24 pt-16 pb-12">
           <div className="text-center">
-            <div className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[#0a66c2]">
+            <div className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[#0a66c2] dark:text-[#4d9de0]">
               ━━━ EXIT 0 — ALL TESTS PASSED ━━━
             </div>
             <pre
-              className="m-0 inline-block text-left font-mono leading-none font-bold text-[#0a66c2]"
+              className="m-0 inline-block text-left font-mono leading-none font-bold text-[#0a66c2] dark:text-[#4d9de0]"
               style={{ fontSize: 12, letterSpacing: 0 }}
             >
               {CLEARED_ASCII}
             </pre>
-            <h2 className="mt-8 text-2xl font-bold text-gray-900">
+            <h2 className="mt-8 text-2xl font-bold text-gray-900 dark:text-gray-100">
               {t.celebration.heading.replace('{count}', String(PROBLEMS.length))}
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-500">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-500 dark:text-gray-400">
               {t.celebration.line1}
               <br />
               {t.celebration.line2}
             </p>
-            <div className="mt-8 font-mono text-xs text-gray-400">
-              <span className="text-[#0a66c2]">$</span> echo $? &nbsp;→&nbsp; 0
+            <div className="mt-8 font-mono text-xs text-gray-400 dark:text-gray-500">
+              <span className="text-[#0a66c2] dark:text-[#4d9de0]">$</span> echo $? &nbsp;→&nbsp; 0
             </div>
             <div className="mt-10 flex flex-wrap justify-center gap-3 font-mono text-sm">
               <a
@@ -597,7 +597,7 @@ export default function ProblemTerminal({ locale = 'ja' }: Props) {
               </a>
               <a
                 href={localizePath('/contact', locale)}
-                className="rounded border border-gray-300 bg-white px-5 py-2.5 font-medium text-gray-900 transition-colors hover:border-gray-500"
+                className="rounded border border-gray-300 bg-white px-5 py-2.5 font-medium text-gray-900 transition-colors hover:border-gray-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100"
               >
                 cat contact.md
               </a>
