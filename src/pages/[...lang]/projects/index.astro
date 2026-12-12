@@ -19,20 +19,19 @@ const projects = t.projects;
 <BaseLayout title={t.title} description={t.description} path="/projects">
   <div class="px-6 pt-24 pb-16">
     <div class="mx-auto max-w-3xl">
-      <PageHeader command="ls -la projects/" subtitle={t.subtitle}>{t.heading}</PageHeader>
+      <PageHeader subtitle={t.subtitle}>{t.heading}</PageHeader>
 
-      <div class="grid grid-cols-1 gap-5">
+      <div class="border-t border-gray-200 dark:border-gray-800">
         {
           projects.map((project, index) => (
             <a
               href={l(project.link)}
-              class="animate-fade-in rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-gray-300 hover:bg-gray-50/50 dark:border-gray-800 dark:bg-gray-950 dark:hover:border-gray-700 dark:hover:bg-gray-900/50"
+              class="group animate-fade-in block border-b border-gray-200 py-7 dark:border-gray-800"
               style={`animation-delay:${(index + 1) * 100}ms`}
             >
-              <div class="mb-1.5 font-mono text-[10px] text-gray-400 dark:text-gray-500">
-                [{String(index + 1).padStart(2, '0')}]
-              </div>
-              <h3 class="font-semibold text-gray-900 dark:text-gray-100">{project.title}</h3>
+              <h3 class="font-semibold text-gray-900 underline-offset-4 group-hover:underline dark:text-gray-100">
+                {project.title}
+              </h3>
               <p class="mt-1 font-mono text-xs text-gray-500 dark:text-gray-400">
                 {project.period}
               </p>

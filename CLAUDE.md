@@ -74,7 +74,7 @@ const l = (p: string) => localizePath(p, locale);
 
 Rules when adding or editing pages:
 - Create the file under `src/pages/[...lang]/` and add a dictionary in `src/i18n/dict/` with all four locales.
-- Never hard-code visible text in markup; every user-facing string comes from the dictionary. Terminal-style `command` strings for `PageHeader` and brand strings (`tatsuki.dev`) are the exception.
+- Never hard-code visible text in markup; every user-facing string comes from the dictionary. Brand strings (`tatsuki.dev`) are the exception.
 - Every internal `href` goes through `l()` so it stays inside the current locale. Pass the locale-less path to `BaseLayout`'s `path` prop; it adds the prefix, emits the canonical URL, `hreflang` alternates, `og:locale`, and the localized JSON-LD.
 - React islands that show text receive it as props (e.g. `RoleTyper roles={t.roles}`, `ProblemTerminal locale={locale}`); `localizePath` is a pure function and can be imported into islands from `src/i18n/config.ts`.
 - `Header`, `Footer`, `ProjectBackLink`, and `LanguageSwitcher` derive the locale from `Astro.url` themselves; `LanguageSwitcher` has a `tone="dark"` variant for the black artworks pages.
@@ -84,7 +84,7 @@ Rules when adding or editing pages:
 - `src/layouts/BaseLayout.astro` — the `<html>` shell. Renders all `<head>` metadata (per-page title/description/canonical/OG/Twitter + static JSON-LD `Person` + `WebSite`), Google fonts, and the `gtag.js` snippet. Takes `title`, `description`, `path`, `ogImage`, `frame` props. `frame={false}` skips Header/Footer/white background for pages that bring their own chrome (artworks).
 - `src/components/Header.astro` — fixed top nav. Mobile-menu toggle uses a small inline `<script>`, not React.
 - `src/components/Footer.astro` — site footer.
-- `src/components/PageHeader.astro` — the `$ <command>` typing animation + `<h1>` block reused on most pages. Title is passed via `<slot />`, so callers can include rich content. Typing is driven by an inline `<script>` keyed off `.page-header-typer[data-command]`.
+- `src/components/PageHeader.astro` — the `<h1>` + optional subtitle block reused on most pages. Title is passed via `<slot />`, so callers can include rich content.
 - `src/components/ProjectBackLink.astro` — back link reused on project detail pages.
 - `src/components/MacbookFrame.astro` — MacBook-style frame that embeds a live site in a scaled `<iframe>` (project pages). The deprecated-but-necessary `scrolling="no"` is passed via an attribute spread so `astro check` stays clean.
 - `src/components/Icons.tsx` — inline SVG icon set (React components). Used in both `.astro` and React contexts; when used from `.astro` they SSR to HTML with no JS shipped.

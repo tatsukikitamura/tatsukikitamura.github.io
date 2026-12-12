@@ -1,31 +1,12 @@
 ---
 type Props = {
-  command: string;
   subtitle?: string;
 };
 
-const { command, subtitle } = Astro.props;
+const { subtitle } = Astro.props;
 ---
 
 <div class="animate-fade-in mb-10">
-  <div class="mb-4 font-mono text-[11px] tracking-wide text-gray-500 dark:text-gray-400">
-    <span class="text-[#0a66c2] dark:text-[#4d9de0]">$</span>
-    <span class="page-header-typer" data-command={command}></span>
-    <span class="cursor-blink ml-1 inline-block h-3 w-1.5 bg-[#0a66c2] align-middle"></span>
-  </div>
   <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100"><slot /></h1>
   {subtitle && <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{subtitle}</p>}
 </div>
-
-<script>
-  document.querySelectorAll<HTMLElement>('.page-header-typer').forEach((el) => {
-    const target = el.dataset.command || '';
-    let i = 0;
-    const tick = () => {
-      i++;
-      el.textContent = target.slice(0, i);
-      if (i < target.length) setTimeout(tick, 24);
-    };
-    setTimeout(tick, 0);
-  });
-</script>

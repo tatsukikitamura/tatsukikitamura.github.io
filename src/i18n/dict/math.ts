@@ -8,10 +8,6 @@ const ja = {
   description:
     '北村健紀の卒業研究サイト。粘性 Burgers 方程式の進行波解（衝撃波層）の漸近安定性を、Hopf–Cole 変換による線形化を通じて精密に評価し、減衰率を具体値として書き下す。西原 (1985) を題材にした講義ノート・卒業論文・参考文献の解説をまとめた数式サイト。',
   heading: 'Burgers 方程式の進行波解の安定性',
-  badges: {
-    thesis: '卒業研究',
-    public: 'ノート公開',
-  },
   period: '2026年5月〜現在（個人開発・卒業研究）',
   overview: {
     // rich
@@ -92,10 +88,6 @@ const en: MathDict = {
   description:
     "Tatsuki Kitamura's graduation research site. A rigorous estimate of the asymptotic stability of travelling wave solutions (shock layers) of the viscous Burgers equation via linearisation by the Hopf–Cole transformation, with the exponential decay rate written down as an explicit value. A maths site collecting lecture notes, the graduation thesis and commentaries on the references, based on Nishihara (1985).",
   heading: 'Stability of Travelling Wave Solutions of the Burgers Equation',
-  badges: {
-    thesis: 'Graduation research',
-    public: 'Public notes',
-  },
   period: 'May 2026 — present (personal project / graduation research)',
   overview: {
     intro:
@@ -164,10 +156,6 @@ const zh: MathDict = {
   description:
     '北村健纪的毕业研究网站。通过 Hopf–Cole 变换进行线性化，精确评估黏性 Burgers 方程行波解（激波层）的渐近稳定性，并将指数衰减率写成具体数值。以西原 (1985) 为题材，汇集讲义笔记、毕业论文与参考文献解说的数学网站。',
   heading: 'Burgers 方程行波解的稳定性',
-  badges: {
-    thesis: '毕业研究',
-    public: '笔记公开',
-  },
   period: '2026年5月〜至今（个人开发・毕业研究）',
   overview: {
     intro:
@@ -234,10 +222,6 @@ const ko: MathDict = {
   description:
     '키타무라 타츠키의 졸업 연구 사이트. 점성 Burgers 방정식의 진행파 해(충격파층)의 점근 안정성을 Hopf–Cole 변환에 의한 선형화를 통해 정밀하게 평가하고, 지수 감쇠율을 구체적인 값으로 써 내려간다. 니시하라 (1985)를 소재로 강의 노트·졸업 논문·참고문헌 해설을 정리한 수식 사이트.',
   heading: 'Burgers 방정식 진행파 해의 안정성',
-  badges: {
-    thesis: '졸업 연구',
-    public: '노트 공개',
-  },
   period: '2026년 5월〜현재 (개인 개발·졸업 연구)',
   overview: {
     intro:

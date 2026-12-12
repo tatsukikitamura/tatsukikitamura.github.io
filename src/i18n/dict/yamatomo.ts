@@ -6,7 +6,6 @@ const ja = {
   title: 'Yamatomo - 登山コミュニティアプリ',
   description:
     '北村健紀が開発する登山コミュニティアプリ「Yamatomo」。iOSアプリ（SwiftUI + Firebase）とWeb版（React + Firebase）を並行開発。',
-  badge: '登山コミュニティアプリ',
   period: '2026年4月〜現在（チーム開発）',
   frameTitle: 'Yamatomo Web版（ライブサイト）',
   overviewHtml:
@@ -49,7 +48,6 @@ const en: YamatomoDict = {
   title: 'Yamatomo - Hiking community app',
   description:
     'Yamatomo, a hiking community app built by Tatsuki Kitamura: an iOS app (SwiftUI + Firebase) and a web version (React + Firebase) developed in parallel.',
-  badge: 'Hiking community app',
   period: 'Apr 2026 — present (team project)',
   frameTitle: 'Yamatomo web version (live site)',
   overviewHtml:
@@ -90,7 +88,6 @@ const zh: YamatomoDict = {
   title: 'Yamatomo - 登山社区应用',
   description:
     '北村健纪参与开发的登山社区应用「Yamatomo」。iOS 应用（SwiftUI + Firebase）与 Web 版（React + Firebase）并行开发。',
-  badge: '登山社区应用',
   period: '2026年4月〜至今（团队开发）',
   frameTitle: 'Yamatomo Web 版（在线站点）',
   overviewHtml:
@@ -131,7 +128,6 @@ const ko: YamatomoDict = {
   title: 'Yamatomo - 등산 커뮤니티 앱',
   description:
     '키타무라 타츠키가 개발하는 등산 커뮤니티 앱 「Yamatomo」. iOS 앱(SwiftUI + Firebase)과 웹 버전(React + Firebase)을 병행 개발.',
-  badge: '등산 커뮤니티 앱',
   period: '2026년 4월〜현재 (팀 개발)',
   frameTitle: 'Yamatomo 웹 버전 (라이브 사이트)',
   overviewHtml:
