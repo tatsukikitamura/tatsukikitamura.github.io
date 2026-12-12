@@ -3,7 +3,7 @@ import { localePaths, localeFromParam, localizePath } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoiseCanvas from '../../islands/NoiseCanvas.tsx';
 import RoleTyper from '../../islands/RoleTyper.tsx';
-import { GitHubIcon, InstagramIcon } from '../../components/Icons';
+import { GitHubIcon, InstagramIcon, SoundCloudIcon } from '../../components/Icons';
 import { getTechIcon } from '../../lib/techIcons';
 import homeDict from '../../i18n/dict/home';
 
@@ -107,6 +107,15 @@ const FEATURED = [
             class="inline-flex items-center p-2 opacity-80 transition-opacity hover:opacity-100"
           >
             <InstagramIcon className="h-5 w-5" gradient />
+          </a>
+          <a
+            href="https://soundcloud.com/ui3scougg2qy"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SoundCloud"
+            class="inline-flex items-center p-2 text-[#ff5500] opacity-80 transition-opacity hover:opacity-100"
+          >
+            <SoundCloudIcon className="h-5 w-5" />
           </a>
         </div>
       </div>
