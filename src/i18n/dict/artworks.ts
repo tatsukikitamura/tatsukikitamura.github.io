@@ -24,6 +24,12 @@ const ja = {
     firstDjing: {
       alt: 'SoundCloud プレーヤー: First DJing / Galaxy Studio',
     },
+    alpsRoutes: {
+      alt: '2026年度の山行計画のポスター。北アルプスの縦走ルートを裏銀座側と表銀座側に分けて描いた地図',
+    },
+    orecchiProfile: {
+      alt: '「おれっち」のプロフィール画面のスクリーンショット。犬の前足を握ったアイコンに、自己紹介「ハメながらハメ外したい」、2フォロー・5フォロワー',
+    },
   },
   placeholders: {
     flyer: '一枚もののフライヤー',
@@ -54,6 +60,12 @@ const en: ArtworksDict = {
     firstDjing: {
       alt: 'SoundCloud player: First DJing / Galaxy Studio',
     },
+    alpsRoutes: {
+      alt: 'Poster of the 2026 hiking plan: a map of Northern Alps traverse routes, split into the Ura-Ginza and Omote-Ginza sides',
+    },
+    orecchiProfile: {
+      alt: 'Screenshot of the profile of “おれっち”: an icon of a hand holding a dog’s paw, the bio “ハメながらハメ外したい”, 2 following and 5 followers',
+    },
   },
   placeholders: {
     flyer: 'Single-sheet flyers',
@@ -79,6 +91,12 @@ const zh: ArtworksDict = {
     },
     firstDjing: {
       alt: 'SoundCloud 播放器：First DJing / Galaxy Studio',
+    },
+    alpsRoutes: {
+      alt: '2026年度登山计划海报：将北阿尔卑斯的纵走路线分为里银座和表银座两侧绘制的地图',
+    },
+    orecchiProfile: {
+      alt: '「おれっち」的个人主页截图：握着狗爪的头像，简介「ハメながらハメ外したい」，关注 2、粉丝 5',
     },
   },
   placeholders: {
@@ -106,6 +124,12 @@ const ko: ArtworksDict = {
     },
     firstDjing: {
       alt: 'SoundCloud 플레이어: First DJing / Galaxy Studio',
+    },
+    alpsRoutes: {
+      alt: '2026년도 산행 계획 포스터. 북알프스 종주 루트를 우라긴자 쪽과 오모테긴자 쪽으로 나누어 그린 지도',
+    },
+    orecchiProfile: {
+      alt: '「おれっち」의 프로필 화면 스크린샷. 강아지 앞발을 잡은 아이콘, 자기소개 「ハメながらハメ外したい」, 팔로우 2·팔로워 5',
     },
   },
   placeholders: {
