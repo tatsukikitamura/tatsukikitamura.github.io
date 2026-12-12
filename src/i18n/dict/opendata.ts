@@ -16,7 +16,6 @@ const ja = {
   description:
     '北村健紀が開発した「ノー遅延乗り換え」。未来の遅延リスクを予測するルート検索アプリ。公共交通オープンデータチャレンジ2025 出品作品。',
   heading: 'ノー遅延乗り換え',
-  badge: '公共交通オープンデータチャレンジ2025',
   period: '2025年10月〜現在（個人開発）',
   overview: {
     // rich
@@ -58,7 +57,6 @@ const en: OpendataDict = {
   description:
     '"No-Delay Transfer", built by Tatsuki Kitamura: a route search app that predicts future delay risk. Entered in the Public Transportation Open Data Challenge 2025.',
   heading: 'No-Delay Transfer',
-  badge: 'Public Transportation Open Data Challenge 2025',
   period: 'Oct 2025 — present (personal project)',
   overview: {
     // rich
@@ -98,7 +96,6 @@ const zh: OpendataDict = {
   description:
     '北村健纪开发的“零延误换乘”。预测未来延误风险的路线搜索应用。公共交通开放数据挑战赛 2025 参赛作品。',
   heading: '零延误换乘',
-  badge: '公共交通开放数据挑战赛2025',
   period: '2025年10月〜至今（个人开发）',
   overview: {
     // rich
@@ -138,7 +135,6 @@ const ko: OpendataDict = {
   description:
     '키타무라 타츠키가 개발한 "노 지연 환승". 미래의 지연 리스크를 예측하는 경로 검색 앱. 공공교통 오픈데이터 챌린지 2025 출품작.',
   heading: '노 지연 환승',
-  badge: '공공교통 오픈데이터 챌린지 2025',
   period: '2025년 10월〜현재 (개인 개발)',
   overview: {
     // rich

@@ -15,12 +15,11 @@ const c = commonDict[locale];
 const t = mbtiDict[locale];
 
 const TECHS = [
-  { name: 'Ruby on Rails', cls: 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300' },
-  { name: 'OpenAI API', cls: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300' },
-  { name: 'Redis', cls: 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300' },
+  { name: 'Ruby on Rails' },
+  { name: 'OpenAI API' },
+  { name: 'Redis' },
   {
     name: 'Heroku',
-    cls: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300',
   },
 ];
 ---
@@ -58,11 +57,11 @@ const TECHS = [
       <h2 class="mb-4 text-xl font-bold tracking-tight">{c.techStack}</h2>
       <div class="flex flex-wrap gap-2">
         {
-          TECHS.map(({ name, cls }) => {
+          TECHS.map(({ name }) => {
             const icon = getTechIcon(name);
             return (
               <span
-                class={`inline-flex items-center gap-1.5 px-3 py-1.5 ${cls} rounded-full text-sm`}
+                class={`inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
               >
                 {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
                 {name}

@@ -11,6 +11,16 @@ const ja = {
   viewAllOnGitHub: 'View all on GitHub',
   projects: [
     {
+      id: 'math',
+      title: 'Burgers 方程式の進行波解の安定性（卒業研究）',
+      description:
+        '卒業研究で粘性 Burgers 方程式の進行波解の安定性を扱っているので、卒業論文・講義ノート・参考文献の解説を一つのサイトにまとめた。卒業論文の定理・命題は Lean 4 で証明している。サイトはハッシュルータの SPA なので、検索エンジンにページ単位で載るように、ビルド時にページごとの静的 HTML と sitemap を書き出している。',
+      period: '2026年5月〜現在（個人開発・卒業研究）',
+      tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
+      featured: true,
+      link: '/projects/math',
+    },
+    {
       id: 'yamatomo',
       title: 'Yamatomo（登山コミュニティアプリ）',
       description:
@@ -29,16 +39,6 @@ const ja = {
       tags: ['Python', 'C++', 'アルゴリズム'],
       featured: true,
       link: '/projects/atcoder',
-    },
-    {
-      id: 'math',
-      title: 'Burgers 方程式の進行波解の安定性（卒業研究）',
-      description:
-        '卒業研究で粘性 Burgers 方程式の進行波解の安定性を扱っているので、卒業論文・講義ノート・参考文献の解説を一つのサイトにまとめた。卒業論文の定理・命題は Lean 4 で証明している。サイトはハッシュルータの SPA なので、検索エンジンにページ単位で載るように、ビルド時にページごとの静的 HTML と sitemap を書き出している。',
-      period: '2026年5月〜現在（個人開発・卒業研究）',
-      tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
-      featured: true,
-      link: '/projects/math',
     },
     {
       id: 'mbti-app',
@@ -74,6 +74,16 @@ const en: ProjectsDict = {
   viewAllOnGitHub: 'View all on GitHub',
   projects: [
     {
+      id: 'math',
+      title: 'Stability of travelling-wave solutions of the Burgers equation (graduation research)',
+      description:
+        'My graduation research is on the stability of travelling wave solutions to the viscous Burgers equation, so I put the thesis, lecture notes and commentary on the references on one site. The theorems and propositions in the thesis are proved in Lean 4. The site is a hash-routed SPA, so to get each page indexed by search engines, the build writes out static HTML for every page plus a sitemap.',
+      period: 'May 2026 — present (solo project / graduation research)',
+      tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
+      featured: true,
+      link: '/projects/math',
+    },
+    {
       id: 'yamatomo',
       title: 'Yamatomo (Hiking community app)',
       description:
@@ -92,16 +102,6 @@ const en: ProjectsDict = {
       tags: ['Python', 'C++', 'Algorithms'],
       featured: true,
       link: '/projects/atcoder',
-    },
-    {
-      id: 'math',
-      title: 'Stability of travelling-wave solutions of the Burgers equation (graduation research)',
-      description:
-        'My graduation research is on the stability of travelling wave solutions to the viscous Burgers equation, so I put the thesis, lecture notes and commentary on the references on one site. The theorems and propositions in the thesis are proved in Lean 4. The site is a hash-routed SPA, so to get each page indexed by search engines, the build writes out static HTML for every page plus a sitemap.',
-      period: 'May 2026 — present (solo project / graduation research)',
-      tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
-      featured: true,
-      link: '/projects/math',
     },
     {
       id: 'mbti-app',
@@ -135,6 +135,16 @@ const zh: ProjectsDict = {
   viewAllOnGitHub: '在 GitHub 查看全部',
   projects: [
     {
+      id: 'math',
+      title: 'Burgers 方程行波解的稳定性（毕业研究）',
+      description:
+        '毕业研究的课题是粘性 Burgers 方程行波解的稳定性，所以把毕业论文、讲义笔记和参考文献解说整理到了一个网站上。毕业论文中的定理和命题用 Lean 4 证明。网站是哈希路由的 SPA，为了让每个页面都能被搜索引擎收录，构建时会为每个页面输出静态 HTML 和 sitemap。',
+      period: '2026年5月〜至今（个人开发・毕业研究）',
+      tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
+      featured: true,
+      link: '/projects/math',
+    },
+    {
       id: 'yamatomo',
       title: 'Yamatomo（登山社区应用）',
       description:
@@ -153,16 +163,6 @@ const zh: ProjectsDict = {
       tags: ['Python', 'C++', '算法'],
       featured: true,
       link: '/projects/atcoder',
-    },
-    {
-      id: 'math',
-      title: 'Burgers 方程行波解的稳定性（毕业研究）',
-      description:
-        '毕业研究的课题是粘性 Burgers 方程行波解的稳定性，所以把毕业论文、讲义笔记和参考文献解说整理到了一个网站上。毕业论文中的定理和命题用 Lean 4 证明。网站是哈希路由的 SPA，为了让每个页面都能被搜索引擎收录，构建时会为每个页面输出静态 HTML 和 sitemap。',
-      period: '2026年5月〜至今（个人开发・毕业研究）',
-      tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
-      featured: true,
-      link: '/projects/math',
     },
     {
       id: 'mbti-app',
@@ -196,6 +196,16 @@ const ko: ProjectsDict = {
   viewAllOnGitHub: 'GitHub에서 전체 보기',
   projects: [
     {
+      id: 'math',
+      title: 'Burgers 방정식 진행파 해의 안정성 (졸업 연구)',
+      description:
+        '졸업 연구 주제가 점성 Burgers 방정식의 진행파 해의 안정성이라서, 졸업 논문·강의 노트·참고 문헌 해설을 한 사이트에 정리했다. 졸업 논문의 정리와 명제는 Lean 4로 증명했다. 사이트가 해시 라우터 SPA라서, 페이지 단위로 검색 엔진에 실리도록 빌드할 때 페이지마다 정적 HTML과 sitemap을 내보낸다.',
+      period: '2026년 5월〜현재 (개인 개발·졸업 연구)',
+      tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
+      featured: true,
+      link: '/projects/math',
+    },
+    {
       id: 'yamatomo',
       title: 'Yamatomo (등산 커뮤니티 앱)',
       description:
@@ -214,16 +224,6 @@ const ko: ProjectsDict = {
       tags: ['Python', 'C++', '알고리즘'],
       featured: true,
       link: '/projects/atcoder',
-    },
-    {
-      id: 'math',
-      title: 'Burgers 방정식 진행파 해의 안정성 (졸업 연구)',
-      description:
-        '졸업 연구 주제가 점성 Burgers 방정식의 진행파 해의 안정성이라서, 졸업 논문·강의 노트·참고 문헌 해설을 한 사이트에 정리했다. 졸업 논문의 정리와 명제는 Lean 4로 증명했다. 사이트가 해시 라우터 SPA라서, 페이지 단위로 검색 엔진에 실리도록 빌드할 때 페이지마다 정적 HTML과 sitemap을 내보낸다.',
-      period: '2026년 5월〜현재 (개인 개발·졸업 연구)',
-      tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
-      featured: true,
-      link: '/projects/math',
     },
     {
       id: 'mbti-app',
