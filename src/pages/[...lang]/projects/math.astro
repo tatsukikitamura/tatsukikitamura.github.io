@@ -40,9 +40,7 @@ const TECHS = [
 
     <div class="animate-fade-in-up mb-12 opacity-0">
       <div class="flex flex-wrap items-center gap-3">
-        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">
-          {t.heading}
-        </h1>
+        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">{t.heading}</h1>
       </div>
       <p class="mt-2 text-gray-500 dark:text-gray-400">{t.period}</p>
       <a
@@ -77,9 +75,7 @@ const TECHS = [
       <div class="space-y-6 text-gray-600 dark:text-gray-400">
         <div>
           <h3 class="mb-2 font-bold text-gray-900 dark:text-gray-100">{t.math.target.heading}</h3>
-          <p class="mb-3 text-sm">
-            {t.math.target.intro}
-          </p>
+          <p class="mb-3 text-sm">{t.math.target.intro}</p>
           <div
             class="overflow-x-auto py-2 text-center"
             set:html={D(
@@ -127,44 +123,46 @@ const TECHS = [
     <section class="animate-fade-in-up animation-delay-300 mb-12 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.points.heading}</h2>
       <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
-        {t.points.paragraphs.map((p) => <p set:html={rich(p)} />)}
+        {t.points.paragraphs.map((p) => (
+          <p set:html={rich(p)} />
+        ))}
       </div>
     </section>
 
     <section class="animate-fade-in-up animation-delay-400 mb-12 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.structure.heading}</h2>
       <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-        {t.structure.items.map((item) => <li set:html={rich(item)} />)}
+        {t.structure.items.map((item) => (
+          <li set:html={rich(item)} />
+        ))}
       </ul>
     </section>
 
     <section class="animate-fade-in-up animation-delay-400 mb-12 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.tech.heading}</h2>
       <div class="mb-5 flex flex-wrap gap-2">
-        {
-          TECHS.map(({ name }) => {
-            const icon = getTechIcon(name);
-            return (
-              <span
-                class={`inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
-              >
-                {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
-                {name}
-              </span>
-            );
-          })
-        }
+        {TECHS.map(({ name }) => {
+          const icon = getTechIcon(name);
+          return (
+            <span
+              class={`inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
+            >
+              {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
+              {name}
+            </span>
+          );
+        })}
       </div>
       <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-        {t.tech.items.map((item) => <li set:html={rich(item)} />)}
+        {t.tech.items.map((item) => (
+          <li set:html={rich(item)} />
+        ))}
       </ul>
     </section>
 
     <section class="animate-fade-in-up animation-delay-500 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.access.heading}</h2>
-      <p class="mb-5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-        {t.access.body}
-      </p>
+      <p class="mb-5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{t.access.body}</p>
       <a
         href={mathSiteUrl}
         target="_blank"

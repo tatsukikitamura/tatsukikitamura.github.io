@@ -32,14 +32,10 @@ const ENTRIES: { icon: typeof WorkIcon; delay: string; data: ExperienceEntry }[]
 <BaseLayout title={t.title} description={t.description} path="/experience">
   <div class="px-6 pt-24 pb-16">
     <div class="mx-auto max-w-3xl">
-      <PageHeader subtitle={t.subtitle}>
-        {t.heading}
-      </PageHeader>
+      <PageHeader subtitle={t.subtitle}>{t.heading}</PageHeader>
 
       <section class="mb-12">
-        <h2
-          class="mb-6 text-xs font-semibold tracking-widest text-gray-400 uppercase dark:text-gray-500"
-        >
+        <h2 class="mb-6 text-xs font-semibold tracking-widest text-gray-400 uppercase dark:text-gray-500">
           {t.workHeading}
         </h2>
 
@@ -47,94 +43,86 @@ const ENTRIES: { icon: typeof WorkIcon; delay: string; data: ExperienceEntry }[]
           <div class="absolute top-0 bottom-0 left-5 w-px bg-gray-200 dark:bg-gray-700"></div>
 
           <div class="space-y-6">
-            {
-              ENTRIES.map(({ icon: Icon, delay, data }) => (
-                <article class={`animate-fade-in relative pl-14 ${delay}`}>
-                  <div
-                    class="absolute top-1 left-3 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-white dark:bg-gray-950"
-                    style="border-color:#0a66c2"
-                  >
-                    <div class="h-1.5 w-1.5 rounded-full" style="background:#0a66c2" />
-                  </div>
-                  <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950">
-                    <div class="mb-3 flex items-start gap-3">
-                      <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#0a66c2] dark:bg-blue-950/40 dark:text-[#4d9de0]">
-                        <Icon />
+            {ENTRIES.map(({ icon: Icon, delay, data }) => (
+              <article class={`animate-fade-in relative pl-14 ${delay}`}>
+                <div
+                  class="absolute top-1 left-3 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-white dark:bg-gray-950"
+                  style="border-color:#0a66c2"
+                >
+                  <div class="h-1.5 w-1.5 rounded-full" style="background:#0a66c2" />
+                </div>
+                <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950">
+                  <div class="mb-3 flex items-start gap-3">
+                    <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#0a66c2] dark:bg-blue-950/40 dark:text-[#4d9de0]">
+                      <Icon />
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                        <h3 class="font-semibold text-gray-900 dark:text-gray-100">{data.title}</h3>
+                        <span class="text-xs text-gray-400 dark:text-gray-500">{data.period}</span>
                       </div>
-                      <div class="min-w-0 flex-1">
-                        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                          <h3 class="font-semibold text-gray-900 dark:text-gray-100">
-                            {data.title}
-                          </h3>
-                          <span class="text-xs text-gray-400 dark:text-gray-500">
-                            {data.period}
-                          </span>
+                      {data.org && (
+                        <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{data.org}</p>
+                      )}
+                    </div>
+                  </div>
+                  {data.sections && (
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 dark:text-gray-400">
+                      {data.sections.map((section) => (
+                        <div>
+                          <h4 class="mb-1.5 font-medium text-gray-800 dark:text-gray-200">
+                            {section.heading}
+                          </h4>
+                          {'bullets' in section ? (
+                            <ul class="space-y-1 text-xs leading-relaxed">
+                              {section.bullets.map((item) => (
+                                <li class="flex gap-2">
+                                  <span class="mt-0.5 text-gray-300">—</span>
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p class="text-xs leading-relaxed">{section.paragraph}</p>
+                          )}
                         </div>
-                        {data.org && (
-                          <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{data.org}</p>
-                        )}
+                      ))}
+                    </div>
+                  )}
+                  {data.paragraphs && (
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 dark:text-gray-400">
+                      <div class="space-y-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                        {data.paragraphs.map((p) => (
+                          <p>{p}</p>
+                        ))}
                       </div>
                     </div>
-                    {data.sections && (
-                      <div class="mt-4 space-y-4 text-sm text-gray-600 dark:text-gray-400">
-                        {data.sections.map((section) => (
-                          <div>
-                            <h4 class="mb-1.5 font-medium text-gray-800 dark:text-gray-200">
-                              {section.heading}
-                            </h4>
-                            {'bullets' in section ? (
-                              <ul class="space-y-1 text-xs leading-relaxed">
-                                {section.bullets.map((item) => (
-                                  <li class="flex gap-2">
-                                    <span class="mt-0.5 text-gray-300">—</span>
-                                    <span>{item}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            ) : (
-                              <p class="text-xs leading-relaxed">{section.paragraph}</p>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    {data.paragraphs && (
-                      <div class="mt-4 space-y-4 text-sm text-gray-600 dark:text-gray-400">
-                        <div class="space-y-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
-                          {data.paragraphs.map((p) => (
-                            <p>{p}</p>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {data.paragraph && (
-                      <div class="mt-4 space-y-4 text-sm text-gray-600 dark:text-gray-400">
-                        <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
-                          {data.paragraph}
-                        </p>
-                      </div>
-                    )}
-                    {data.tags && (
-                      <div class="mt-4 flex flex-wrap gap-2">
-                        {data.tags.map((tag) => (
-                          <span class="rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))
-            }
+                  )}
+                  {data.paragraph && (
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 dark:text-gray-400">
+                      <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                        {data.paragraph}
+                      </p>
+                    </div>
+                  )}
+                  {data.tags && (
+                    <div class="mt-4 flex flex-wrap gap-2">
+                      {data.tags.map((tag) => (
+                        <span class="rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       <section class="animate-fade-in animation-delay-500">
-        <h2
-          class="mb-6 text-xs font-semibold tracking-widest text-gray-400 uppercase dark:text-gray-500"
-        >
+        <h2 class="mb-6 text-xs font-semibold tracking-widest text-gray-400 uppercase dark:text-gray-500">
           {t.educationHeading}
         </h2>
 
@@ -148,13 +136,9 @@ const ENTRIES: { icon: typeof WorkIcon; delay: string; data: ExperienceEntry }[]
             >
               <div class="h-1.5 w-1.5 rounded-full" style="background:#0a66c2"></div>
             </div>
-            <div
-              class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950"
-            >
+            <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950">
               <div class="flex items-start gap-3">
-                <div
-                  class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#0a66c2] dark:bg-blue-950/40 dark:text-[#4d9de0]"
-                >
+                <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#0a66c2] dark:bg-blue-950/40 dark:text-[#4d9de0]">
                   <EduIcon className="h-5 w-5" />
                 </div>
                 <div>

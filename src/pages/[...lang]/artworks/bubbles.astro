@@ -27,15 +27,15 @@ const l = (p: string) => localizePath(p, locale);
       </a>
       <div class="flex items-center gap-4">
         <p class="font-mono text-xs text-[#98989f]">
-          {t.count.before}<span id="bubble-count">0</span>{t.count.after}
+          {t.count.before}
+          <span id="bubble-count">0</span>
+          {t.count.after}
         </p>
         <LanguageSwitcher tone="dark" class="pointer-events-auto" />
       </div>
     </div>
 
-    <p
-      class="pointer-events-none absolute bottom-8 left-1/2 z-10 w-max max-w-[90vw] -translate-x-1/2 text-center font-mono text-xs text-[#98989f]/80"
-    >
+    <p class="pointer-events-none absolute bottom-8 left-1/2 z-10 w-max max-w-[90vw] -translate-x-1/2 text-center font-mono text-xs text-[#98989f]/80">
       {t.hint}
     </p>
 

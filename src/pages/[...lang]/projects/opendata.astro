@@ -35,9 +35,7 @@ const TECHS = [
     <div class="animate-fade-in-up mb-12 opacity-0">
       <div class="flex flex-wrap items-center gap-3">
         <h1 class="text-3xl font-bold tracking-tight md:text-4xl">{t.heading}</h1>
-        <span
-          class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400"
-        >
+        <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">
           {c.closed}
         </span>
       </div>
@@ -52,40 +50,36 @@ const TECHS = [
     <section class="animate-fade-in-up animation-delay-200 mb-12 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{c.techStack}</h2>
       <div class="flex flex-wrap gap-2">
-        {
-          TECHS.map(({ name }) => {
-            const icon = getTechIcon(name);
-            return (
-              <span
-                class={`inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
-              >
-                {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
-                {name}
-              </span>
-            );
-          })
-        }
+        {TECHS.map(({ name }) => {
+          const icon = getTechIcon(name);
+          return (
+            <span
+              class={`inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
+            >
+              {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
+              {name}
+            </span>
+          );
+        })}
       </div>
     </section>
 
     <section class="animate-fade-in-up animation-delay-300 mb-12 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.features.heading}</h2>
       <div class="space-y-6 text-gray-600 dark:text-gray-400">
-        {
-          t.features.cards.map((card) => (
-            <div>
-              <h3 class="mb-3 font-bold text-gray-900 dark:text-gray-100">{card.title}</h3>
-              <p class={card.items.length > 0 ? 'mb-3 text-sm' : 'text-sm'} set:html={card.body} />
-              {card.items.length > 0 && (
-                <ul class="ml-2 list-inside list-disc space-y-1 text-sm">
-                  {card.items.map((item) => (
-                    <li set:html={item} />
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))
-        }
+        {t.features.cards.map((card) => (
+          <div>
+            <h3 class="mb-3 font-bold text-gray-900 dark:text-gray-100">{card.title}</h3>
+            <p class={card.items.length > 0 ? 'mb-3 text-sm' : 'text-sm'} set:html={card.body} />
+            {card.items.length > 0 && (
+              <ul class="ml-2 list-inside list-disc space-y-1 text-sm">
+                {card.items.map((item) => (
+                  <li set:html={item} />
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
       </div>
     </section>
 

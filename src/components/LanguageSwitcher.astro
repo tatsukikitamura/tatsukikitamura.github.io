@@ -71,39 +71,37 @@ const check = tone === 'dark' ? 'text-white' : 'text-[#0a66c2] dark:text-[#4d9de
     role="menu"
     aria-label={t.language}
   >
-    {
-      LOCALES.map((l) => (
-        <li role="none">
-          <a
-            href={localizePath(path, l)}
-            hreflang={LOCALE_META[l].hreflang}
-            lang={LOCALE_META[l].htmlLang}
-            role="menuitem"
-            aria-current={l === locale ? 'true' : undefined}
-            class={`flex items-center justify-between gap-4 px-3 py-2 text-sm transition-colors ${l === locale ? itemActive : item}`}
-          >
-            <span class="flex items-baseline gap-2">
-              <span class="font-mono text-[11px] tracking-wide opacity-70">
-                {LOCALE_META[l].short}
-              </span>
-              <span>{LOCALE_META[l].label}</span>
+    {LOCALES.map((l) => (
+      <li role="none">
+        <a
+          href={localizePath(path, l)}
+          hreflang={LOCALE_META[l].hreflang}
+          lang={LOCALE_META[l].htmlLang}
+          role="menuitem"
+          aria-current={l === locale ? 'true' : undefined}
+          class={`flex items-center justify-between gap-4 px-3 py-2 text-sm transition-colors ${l === locale ? itemActive : item}`}
+        >
+          <span class="flex items-baseline gap-2">
+            <span class="font-mono text-[11px] tracking-wide opacity-70">
+              {LOCALE_META[l].short}
             </span>
-            {l === locale && (
-              <svg
-                class={`h-3.5 w-3.5 ${check}`}
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            )}
-          </a>
-        </li>
-      ))
-    }
+            <span>{LOCALE_META[l].label}</span>
+          </span>
+          {l === locale && (
+            <svg
+              class={`h-3.5 w-3.5 ${check}`}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          )}
+        </a>
+      </li>
+    ))}
   </ul>
 </div>
 

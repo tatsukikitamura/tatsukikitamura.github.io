@@ -49,14 +49,14 @@ const placeholders = allPlaceholders.filter(
     <div
       class="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] max-w-[90vw] -translate-x-1/2 rounded-full bg-white opacity-[0.06] blur-[140px]"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
 
     <!-- カーソル追従のスポットライト + 残光トレイル (hover デバイスのみ、script 側で有効化) -->
     <canvas
       id="cursor-spotlight"
       class="pointer-events-none fixed inset-0 z-10 h-full w-full"
-      aria-hidden="true"></canvas>
+      aria-hidden="true"
+    ></canvas>
 
     <div class="relative mx-auto max-w-5xl px-6 pt-8 pb-20">
       <!-- root へ戻るリンク + 言語切替 -->
@@ -83,72 +83,67 @@ const placeholders = allPlaceholders.filter(
           class="animate-fade-in-up animation-delay-200 mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#98989f] md:text-lg"
           style="opacity:0"
         >
-          {t.hero[0]}<br class="hidden md:block" />
+          {t.hero[0]}
+          <br class="hidden md:block" />
           {t.hero[1]}
         </p>
         <div
           class="animate-fade-in animation-delay-400 mt-8 flex flex-wrap items-center justify-center gap-2"
           style="opacity:0"
         >
-          {
-            Object.values(categoryLabels).map((label) => (
-              <span class="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 font-mono text-xs text-[#98989f]">
-                {label}
-              </span>
-            ))
-          }
+          {Object.values(categoryLabels).map((label) => (
+            <span class="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 font-mono text-xs text-[#98989f]">
+              {label}
+            </span>
+          ))}
         </div>
       </header>
 
       <!-- Works grid -->
       <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          artworks.map((work, index) => (
-            <a
-              href={work.link}
-              class="group animate-fade-in overflow-hidden rounded-xl border border-white/10 bg-[#161618] transition-all duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_8px_40px_-12px_rgba(255,255,255,0.15)]"
-              style={`opacity:0;animation-delay:${(index + 1) * 100}ms`}
-            >
-              {work.image && (
-                <div class="aspect-[4/3] overflow-hidden border-b border-white/5">
-                  <img
-                    src={work.image}
-                    alt={work.title}
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-              <div class="p-5">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] tracking-wider text-white/70 uppercase">
-                    {categoryLabels[work.category]}
-                  </span>
-                  <span class="font-mono text-[10px] text-[#98989f]">{work.date}</span>
-                </div>
-                <h2 class="mt-2 font-semibold text-white">{work.title}</h2>
-                <p class="mt-2 text-sm leading-relaxed text-[#98989f]">{work.description}</p>
+        {artworks.map((work, index) => (
+          <a
+            href={work.link}
+            class="group animate-fade-in overflow-hidden rounded-xl border border-white/10 bg-[#161618] transition-all duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_8px_40px_-12px_rgba(255,255,255,0.15)]"
+            style={`opacity:0;animation-delay:${(index + 1) * 100}ms`}
+          >
+            {work.image && (
+              <div class="aspect-[4/3] overflow-hidden border-b border-white/5">
+                <img
+                  src={work.image}
+                  alt={work.title}
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
               </div>
-            </a>
-          ))
-        }
-
-        {
-          placeholders.map((slot, index) => (
-            <div
-              class="animate-fade-in flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/15 bg-white/[0.02] transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.04]"
-              style={`opacity:0;animation-delay:${500 + index * 100}ms`}
-            >
-              <span class="font-mono text-xs tracking-wider text-white/80 uppercase">
-                {categoryLabels[slot.category]}
-              </span>
-              <p class="text-sm text-[#98989f]">{slot.note}</p>
-              <span class="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] text-[#98989f]">
-                coming soon
-              </span>
+            )}
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] tracking-wider text-white/70 uppercase">
+                  {categoryLabels[work.category]}
+                </span>
+                <span class="font-mono text-[10px] text-[#98989f]">{work.date}</span>
+              </div>
+              <h2 class="mt-2 font-semibold text-white">{work.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-[#98989f]">{work.description}</p>
             </div>
-          ))
-        }
+          </a>
+        ))}
+
+        {placeholders.map((slot, index) => (
+          <div
+            class="animate-fade-in flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/15 bg-white/[0.02] transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.04]"
+            style={`opacity:0;animation-delay:${500 + index * 100}ms`}
+          >
+            <span class="font-mono text-xs tracking-wider text-white/80 uppercase">
+              {categoryLabels[slot.category]}
+            </span>
+            <p class="text-sm text-[#98989f]">{slot.note}</p>
+            <span class="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] text-[#98989f]">
+              coming soon
+            </span>
+          </div>
+        ))}
       </section>
 
       <footer

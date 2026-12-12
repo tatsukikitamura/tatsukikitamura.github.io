@@ -29,9 +29,7 @@ const stats = t.stats;
         rel="noopener noreferrer"
         class="group inline-block"
       >
-        <h1
-          class="text-3xl font-bold tracking-tight decoration-2 underline-offset-4 group-hover:underline md:text-4xl"
-        >
+        <h1 class="text-3xl font-bold tracking-tight decoration-2 underline-offset-4 group-hover:underline md:text-4xl">
           AtCoder
         </h1>
       </a>
@@ -44,30 +42,26 @@ const stats = t.stats;
     </section>
 
     <section class="mb-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-      {
-        stats.map((stat) => (
-          <div class="animate-fade-in-up animation-delay-200 opacity-0">
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100">{stat.heading}</h3>
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{stat.value}</p>
-          </div>
-        ))
-      }
+      {stats.map((stat) => (
+        <div class="animate-fade-in-up animation-delay-200 opacity-0">
+          <h3 class="font-semibold text-gray-900 dark:text-gray-100">{stat.heading}</h3>
+          <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{stat.value}</p>
+        </div>
+      ))}
     </section>
 
     <section class="animate-fade-in-up animation-delay-300 mb-12 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.languages}</h2>
       <div class="flex flex-wrap gap-2">
-        {
-          LANGS.map((name) => {
-            const icon = getTechIcon(name);
-            return (
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300">
-                {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
-                {name}
-              </span>
-            );
-          })
-        }
+        {LANGS.map((name) => {
+          const icon = getTechIcon(name);
+          return (
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+              {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
+              {name}
+            </span>
+          );
+        })}
       </div>
     </section>
 
@@ -75,7 +69,9 @@ const stats = t.stats;
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.approach.heading}</h2>
       <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
         <ul class="space-y-2">
-          {t.approach.items.map((item) => <li>• {item}</li>)}
+          {t.approach.items.map((item) => (
+            <li>• {item}</li>
+          ))}
         </ul>
       </div>
     </section>
@@ -84,14 +80,12 @@ const stats = t.stats;
       <h2 class="mb-4 text-xl font-bold tracking-tight">{t.efforts.heading}</h2>
       <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
         <ul class="space-y-3">
-          {
-            t.efforts.items.map((item) => (
-              <li class="flex items-start gap-2">
-                <span class="mt-0.5 text-gray-300">—</span>
-                <span>{item}</span>
-              </li>
-            ))
-          }
+          {t.efforts.items.map((item) => (
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 text-gray-300">—</span>
+              <span>{item}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

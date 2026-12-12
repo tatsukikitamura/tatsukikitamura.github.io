@@ -73,7 +73,9 @@ const xDefault = `${ORIGIN}${localizePath(basePath, DEFAULT_LOCALE)}`;
     <meta name="author" content={t.author} />
     <meta name="keywords" content={t.keywords} />
     <link rel="canonical" href={canonical} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+    ))}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
 
     <meta property="og:type" content="website" />
@@ -83,11 +85,9 @@ const xDefault = `${ORIGIN}${localizePath(basePath, DEFAULT_LOCALE)}`;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={meta.ogLocale} />
-    {
-      LOCALES.filter((l) => l !== locale).map((l) => (
-        <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
-      ))
-    }
+    {LOCALES.filter((l) => l !== locale).map((l) => (
+      <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
+    ))}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
@@ -136,7 +136,6 @@ const xDefault = `${ORIGIN}${localizePath(basePath, DEFAULT_LOCALE)}`;
         author: { '@type': 'Person', name: t.person.name },
       })}
     />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -157,18 +156,16 @@ const xDefault = `${ORIGIN}${localizePath(basePath, DEFAULT_LOCALE)}`;
     </script>
   </head>
   <body>
-    {
-      frame ? (
-        <div class="flex min-h-screen flex-col bg-white dark:bg-gray-950">
-          <Header />
-          <main class="flex-1">
-            <slot />
-          </main>
-          <Footer />
-        </div>
-      ) : (
-        <slot />
-      )
-    }
+    {frame ? (
+      <div class="flex min-h-screen flex-col bg-white dark:bg-gray-950">
+        <Header />
+        <main class="flex-1">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    ) : (
+      <slot />
+    )}
   </body>
 </html>

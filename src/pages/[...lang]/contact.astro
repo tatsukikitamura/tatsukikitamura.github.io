@@ -40,30 +40,26 @@ const LINKS = [
   <main class="mx-auto max-w-4xl px-6 pt-24 pb-16">
     <PageHeader subtitle={t.lead}>{t.heading}</PageHeader>
 
-    <ul
-      class="animate-fade-in-up animation-delay-100 border-t border-gray-200 opacity-0 dark:border-gray-800"
-    >
-      {
-        LINKS.map(({ href, label, detail, Icon, external }) => (
-          <li>
-            <a
-              href={href}
-              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              class="group flex items-center gap-4 border-b border-gray-200 py-5 dark:border-gray-800"
-            >
-              <span class="text-gray-500 dark:text-gray-400">
-                <Icon />
-              </span>
-              <span class="w-20 shrink-0 font-semibold text-gray-900 sm:w-28 dark:text-gray-100">
-                {label}
-              </span>
-              <span class="min-w-0 text-sm break-all text-gray-600 underline-offset-4 group-hover:underline dark:text-gray-400">
-                {detail}
-              </span>
-            </a>
-          </li>
-        ))
-      }
+    <ul class="animate-fade-in-up animation-delay-100 border-t border-gray-200 opacity-0 dark:border-gray-800">
+      {LINKS.map(({ href, label, detail, Icon, external }) => (
+        <li>
+          <a
+            href={href}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            class="group flex items-center gap-4 border-b border-gray-200 py-5 dark:border-gray-800"
+          >
+            <span class="text-gray-500 dark:text-gray-400">
+              <Icon />
+            </span>
+            <span class="w-20 shrink-0 font-semibold text-gray-900 sm:w-28 dark:text-gray-100">
+              {label}
+            </span>
+            <span class="min-w-0 text-sm break-all text-gray-600 underline-offset-4 group-hover:underline dark:text-gray-400">
+              {detail}
+            </span>
+          </a>
+        </li>
+      ))}
     </ul>
   </main>
 </BaseLayout>

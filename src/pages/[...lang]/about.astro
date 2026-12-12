@@ -127,19 +127,27 @@ const TECH_GROUPS: { label: string; items: TechItem[] }[] = [
         <h2 class="mb-4 font-semibold text-gray-900 dark:text-gray-100">{t.profile.heading}</h2>
         <div class="space-y-2.5">
           <div class="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-            <span class="text-gray-400 dark:text-gray-500"><LocationIcon /></span>
+            <span class="text-gray-400 dark:text-gray-500">
+              <LocationIcon />
+            </span>
             <span>{t.profile.location}</span>
           </div>
           <div class="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-            <span class="text-gray-400 dark:text-gray-500"><EduIcon /></span>
+            <span class="text-gray-400 dark:text-gray-500">
+              <EduIcon />
+            </span>
             <span>{t.profile.education}</span>
           </div>
           <div class="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-            <span class="text-gray-400 dark:text-gray-500"><CodeIcon /></span>
+            <span class="text-gray-400 dark:text-gray-500">
+              <CodeIcon />
+            </span>
             <span>{t.profile.coding}</span>
           </div>
           <div class="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-            <span class="text-gray-400 dark:text-gray-500"><LangIcon /></span>
+            <span class="text-gray-400 dark:text-gray-500">
+              <LangIcon />
+            </span>
             <span>{t.profile.language}</span>
           </div>
         </div>
@@ -168,39 +176,39 @@ const TECH_GROUPS: { label: string; items: TechItem[] }[] = [
       <section class="animate-fade-in animation-delay-200 mb-12">
         <h2 class="mb-4 font-semibold text-gray-900 dark:text-gray-100">{t.origin.heading}</h2>
         <div class="space-y-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-          {t.origin.paragraphs.map((p) => <p>{p}</p>)}
+          {t.origin.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
         </div>
       </section>
 
       <section class="animate-fade-in animation-delay-300 mb-12">
         <h2 class="mb-5 font-semibold text-gray-900 dark:text-gray-100">{t.tech.heading}</h2>
         <div class="space-y-5">
-          {
-            TECH_GROUPS.map((group) => (
-              <div>
-                <h3 class="mb-2.5 text-xs font-semibold tracking-wide text-gray-400 uppercase dark:text-gray-500">
-                  {group.label}
-                </h3>
-                <div class="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      class={`inline-flex items-center gap-1.5 rounded bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
-                    >
-                      {item.icon && (
-                        <img
-                          src={item.icon}
-                          class="h-3.5 w-3.5 flex-shrink-0"
-                          alt=""
-                          loading="lazy"
-                        />
-                      )}
-                      {item.name}
-                    </span>
-                  ))}
-                </div>
+          {TECH_GROUPS.map((group) => (
+            <div>
+              <h3 class="mb-2.5 text-xs font-semibold tracking-wide text-gray-400 uppercase dark:text-gray-500">
+                {group.label}
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    class={`inline-flex items-center gap-1.5 rounded bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
+                  >
+                    {item.icon && (
+                      <img
+                        src={item.icon}
+                        class="h-3.5 w-3.5 flex-shrink-0"
+                        alt=""
+                        loading="lazy"
+                      />
+                    )}
+                    {item.name}
+                  </span>
+                ))}
               </div>
-            ))
-          }
+            </div>
+          ))}
         </div>
       </section>
     </div>

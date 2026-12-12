@@ -30,12 +30,8 @@ const TECHS = [
 
     <div class="animate-fade-in-up mb-12 opacity-0">
       <div class="flex flex-wrap items-center gap-3">
-        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">
-          {t.heading}
-        </h1>
-        <span
-          class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400"
-        >
+        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">{t.heading}</h1>
+        <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">
           {c.closed}
         </span>
       </div>
@@ -44,27 +40,23 @@ const TECHS = [
 
     <section class="animate-fade-in-up animation-delay-100 mb-12 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{c.overview}</h2>
-      <p class="leading-relaxed text-gray-600 dark:text-gray-400">
-        {t.overview}
-      </p>
+      <p class="leading-relaxed text-gray-600 dark:text-gray-400">{t.overview}</p>
     </section>
 
     <section class="animate-fade-in-up animation-delay-200 mb-12 opacity-0">
       <h2 class="mb-4 text-xl font-bold tracking-tight">{c.techStack}</h2>
       <div class="flex flex-wrap gap-2">
-        {
-          TECHS.map(({ name }) => {
-            const icon = getTechIcon(name);
-            return (
-              <span
-                class={`inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
-              >
-                {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
-                {name}
-              </span>
-            );
-          })
-        }
+        {TECHS.map(({ name }) => {
+          const icon = getTechIcon(name);
+          return (
+            <span
+              class={`inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300`}
+            >
+              {icon && <img src={icon} class="h-4 w-4 flex-shrink-0" alt="" loading="lazy" />}
+              {name}
+            </span>
+          );
+        })}
       </div>
     </section>
 
@@ -73,7 +65,9 @@ const TECHS = [
       <div class="space-y-4 text-gray-600 dark:text-gray-400">
         <p>{t.problem.intro}</p>
         <ul class="ml-4 space-y-2">
-          {t.problem.items.map((item) => <li>{item}</li>)}
+          {t.problem.items.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
       </div>
     </section>
@@ -86,23 +80,25 @@ const TECHS = [
             {t.features.story.heading}
           </h3>
           <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-            {t.features.story.items.map((item) => <li>{item}</li>)}
+            {t.features.story.items.map((item) => (
+              <li>{item}</li>
+            ))}
           </ul>
         </div>
         <div>
           <h3 class="mb-2 font-semibold text-gray-800 dark:text-gray-200">
             {t.features.result.heading}
           </h3>
-          <p class="text-sm text-gray-600 dark:text-gray-400">
-            {t.features.result.body}
-          </p>
+          <p class="text-sm text-gray-600 dark:text-gray-400">{t.features.result.body}</p>
         </div>
         <div>
           <h3 class="mb-2 font-semibold text-gray-800 dark:text-gray-200">
             {t.features.technical.heading}
           </h3>
           <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-            {t.features.technical.items.map((item) => <li>{item}</li>)}
+            {t.features.technical.items.map((item) => (
+              <li>{item}</li>
+            ))}
           </ul>
         </div>
       </div>
