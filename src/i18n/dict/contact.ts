@@ -24,19 +24,16 @@ const ja = {
     lead: '「こんなサイトが欲しい」をそのまま形にします。下記はあくまで一例です。',
     items: [
       {
-        tag: '個人向け',
         title: '個人用 Website',
         desc: '自己紹介・SNSリンク・活動記録などをひとつにまとめる、自分専用のホームページ。趣味や発信活動の拠点として。',
         points: ['自己紹介ページ', 'SNS / 各種リンク集約', 'カスタムドメイン対応'],
       },
       {
-        tag: '学生向け',
         title: '就活用ポートフォリオサイト',
         desc: 'ガクチカ・作品・スキルをまとめ、エントリーシートや面接で「URLひとつ」で渡せる就活専用ページ。',
         points: ['プロフィール / 経歴', '作品・成果物の掲載', 'スマホ最適化'],
       },
       {
-        tag: '店舗・事業向け',
         title: 'お店 / コーポレートサイト',
         desc: 'カフェ・サロン・小規模事業のための数ページ構成サイト。営業時間やメニュー、お問い合わせフォームまで。',
         points: ['トップ / About / メニュー', 'お問い合わせフォーム', 'Google Maps 埋め込み'],
@@ -152,19 +149,16 @@ const en: ContactDict = {
     lead: 'Tell me the site you have in mind and I’ll turn it into reality. The examples below are just a starting point.',
     items: [
       {
-        tag: 'FOR INDIVIDUALS',
         title: 'Personal website',
         desc: 'A home page of your own that gathers your bio, social links and activity log in one place. A base for your hobbies and creative output.',
         points: ['About page', 'Social & link hub', 'Custom domain support'],
       },
       {
-        tag: 'FOR STUDENTS',
         title: 'Job-hunting portfolio',
         desc: 'A dedicated page that brings together your experiences, work and skills so you can hand recruiters a single URL on application forms and in interviews.',
         points: ['Profile & background', 'Showcase of your work', 'Mobile-optimised'],
       },
       {
-        tag: 'FOR SHOPS & BUSINESSES',
         title: 'Shop / company website',
         desc: 'A multi-page site for cafes, salons and small businesses, from opening hours and menus to a contact form.',
         points: ['Home / About / Menu', 'Contact form', 'Google Maps embed'],
@@ -278,19 +272,16 @@ const zh: ContactDict = {
     lead: '把「我想要这样的网站」原样变成现实。以下仅为示例。',
     items: [
       {
-        tag: '面向个人',
         title: '个人网站',
         desc: '把自我介绍、社交媒体链接、活动记录等汇集于一处的专属主页。作为兴趣与内容创作的据点。',
         points: ['自我介绍页面', '社交媒体 / 各类链接汇总', '支持自定义域名'],
       },
       {
-        tag: '面向学生',
         title: '求职作品集网站',
         desc: '汇总学生时代的经历、作品与技能，在简历和面试中「一个链接」就能递出去的求职专用页面。',
         points: ['个人简介 / 经历', '作品・成果展示', '手机端优化'],
       },
       {
-        tag: '面向店铺・企业',
         title: '店铺 / 企业网站',
         desc: '为咖啡馆、沙龙、小型企业打造的多页面网站。营业时间、菜单、联系表单一应俱全。',
         points: ['首页 / About / 菜单', '联系表单', '嵌入 Google Maps'],
@@ -402,19 +393,16 @@ const ko: ContactDict = {
     lead: '「이런 사이트가 갖고 싶다」를 그대로 형태로 만듭니다. 아래는 어디까지나 예시입니다.',
     items: [
       {
-        tag: '개인용',
         title: '개인 웹사이트',
         desc: '자기소개·SNS 링크·활동 기록 등을 하나로 모은 나만의 홈페이지. 취미나 창작 활동의 거점으로.',
         points: ['자기소개 페이지', 'SNS / 각종 링크 모음', '커스텀 도메인 지원'],
       },
       {
-        tag: '학생용',
         title: '취업용 포트폴리오 사이트',
         desc: '학창 시절의 경험·작품·스킬을 정리해, 지원서나 면접에서 「URL 하나」로 건넬 수 있는 취업 전용 페이지.',
         points: ['프로필 / 경력', '작품·결과물 게재', '모바일 최적화'],
       },
       {
-        tag: '매장·사업자용',
         title: '매장 / 기업 사이트',
         desc: '카페·살롱·소규모 사업을 위한 여러 페이지 구성의 사이트. 영업시간과 메뉴, 문의 폼까지.',
         points: ['메인 / About / 메뉴', '문의 폼', 'Google Maps 삽입'],

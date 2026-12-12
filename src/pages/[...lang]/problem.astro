@@ -15,7 +15,7 @@ const t = problemDict[locale];
 <BaseLayout title={t.title} description={t.description} path="/problem">
   <main class="px-6 pt-24 pb-16">
     <div class="mx-auto max-w-4xl">
-      <PageHeader command="open -a Terminal problems/">{t.heading}</PageHeader>
+      <PageHeader>{t.heading}</PageHeader>
       <ProblemTerminal client:load locale={locale} />
     </div>
   </main>
