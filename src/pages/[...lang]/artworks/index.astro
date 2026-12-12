@@ -23,6 +23,31 @@ const artworks: Artwork[] = [
     date: '2026.08',
     link: l('/artworks/bubbles'),
   },
+  {
+    id: 'study-log',
+    category: 'other',
+    date: '2022.07',
+    image: '/images/artworks/study-log-2022-07.jpg',
+    alt: t.works.studyLog.alt,
+    width: 828,
+    height: 1792,
+  },
+  {
+    id: 'kurobe-han',
+    category: 'other',
+    image: '/images/artworks/kurobe-han.png',
+    alt: t.works.kurobeHan.alt,
+    width: 720,
+    height: 540,
+  },
+  {
+    // SoundCloud の「First DJing / Galaxy Studio」(track 1859002485) のビジュアルプレーヤー。
+    id: 'first-djing',
+    category: 'other',
+    embed:
+      'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F1859002485&visual=true&show_artwork=true&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false',
+    alt: t.works.firstDjing.alt,
+  },
 ];
 
 const categoryLabels: Record<ArtworkCategory, string> = {
@@ -100,35 +125,61 @@ const placeholders = allPlaceholders.filter(
       </header>
 
       <!-- Works grid -->
-      <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {artworks.map((work, index) => (
-          <a
-            href={work.link}
-            class="group animate-fade-in overflow-hidden rounded-xl border border-white/10 bg-[#161618] transition-all duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_8px_40px_-12px_rgba(255,255,255,0.15)]"
-            style={`opacity:0;animation-delay:${(index + 1) * 100}ms`}
-          >
-            {work.image && (
-              <div class="aspect-[4/3] overflow-hidden border-b border-white/5">
-                <img
-                  src={work.image}
-                  alt={work.title}
-                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      <section class="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {artworks.map((work, index) =>
+          !('title' in work) ? (
+            <div
+              class="animate-fade-in overflow-hidden rounded-xl border border-white/10 bg-[#161618]"
+              style={`opacity:0;animation-delay:${(index + 1) * 100}ms`}
+            >
+              {'embed' in work ? (
+                <iframe
+                  src={work.embed}
+                  title={work.alt}
+                  class="block aspect-square w-full border-0"
+                  allow="autoplay; encrypted-media"
                   loading="lazy"
                 />
-              </div>
-            )}
-            <div class="p-5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] tracking-wider text-white/70 uppercase">
-                  {categoryLabels[work.category]}
-                </span>
-                <span class="font-mono text-[10px] text-[#98989f]">{work.date}</span>
-              </div>
-              <h2 class="mt-2 font-semibold text-white">{work.title}</h2>
-              <p class="mt-2 text-sm leading-relaxed text-[#98989f]">{work.description}</p>
+              ) : (
+                <img
+                  src={work.image}
+                  alt={work.alt}
+                  width={work.width}
+                  height={work.height}
+                  class="block h-auto w-full"
+                  loading="lazy"
+                />
+              )}
             </div>
-          </a>
-        ))}
+          ) : (
+            <a
+              href={work.link}
+              class="group animate-fade-in overflow-hidden rounded-xl border border-white/10 bg-[#161618] transition-all duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_8px_40px_-12px_rgba(255,255,255,0.15)]"
+              style={`opacity:0;animation-delay:${(index + 1) * 100}ms`}
+            >
+              {work.image && (
+                <div class="aspect-[4/3] overflow-hidden border-b border-white/5">
+                  <img
+                    src={work.image}
+                    alt={work.title}
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="p-5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] tracking-wider text-white/70 uppercase">
+                    {categoryLabels[work.category]}
+                  </span>
+                  <span class="font-mono text-[10px] text-[#98989f]">{work.date}</span>
+                </div>
+                <h2 class="mt-2 font-semibold text-white">{work.title}</h2>
+                <p class="mt-2 text-sm leading-relaxed text-[#98989f]">{work.description}</p>
+              </div>
+            </a>
+          ),
+        )}
 
         {placeholders.map((slot, index) => (
           <div

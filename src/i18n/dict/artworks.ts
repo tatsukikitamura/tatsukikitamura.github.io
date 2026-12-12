@@ -14,6 +14,16 @@ const ja = {
       title: '気泡とり',
       description: '保護フィルムを貼ったときの気泡をカーソルで押し出して抜く、体験型の実験ページ。',
     },
+    /** Alt text only; the image is shown with no caption. */
+    studyLog: {
+      alt: '学習記録アプリの週間レポート（2022年7月19日〜25日）のスクリーンショット',
+    },
+    kurobeHan: {
+      alt: '「陸月拾肆日 黒部班 始動」と書かれた黒地の告知画像',
+    },
+    firstDjing: {
+      alt: 'SoundCloud プレーヤー: First DJing / Galaxy Studio',
+    },
   },
   placeholders: {
     flyer: '一枚もののフライヤー',
@@ -35,6 +45,15 @@ const en: ArtworksDict = {
       description:
         'An interactive experiment: push out the air bubbles trapped under a freshly applied screen protector with your cursor.',
     },
+    studyLog: {
+      alt: 'Screenshot of a weekly report from a study-tracking app (July 19–25, 2022)',
+    },
+    kurobeHan: {
+      alt: 'Announcement graphic on black reading “陸月拾肆日 黒部班 始動” (June 14: the Kurobe team starts)',
+    },
+    firstDjing: {
+      alt: 'SoundCloud player: First DJing / Galaxy Studio',
+    },
   },
   placeholders: {
     flyer: 'Single-sheet flyers',
@@ -51,6 +70,15 @@ const zh: ArtworksDict = {
     bubbles: {
       title: '除气泡',
       description: '用光标把贴保护膜时产生的气泡推出去的体验型实验页面。',
+    },
+    studyLog: {
+      alt: '学习记录应用的周报截图（2022年7月19日至25日）',
+    },
+    kurobeHan: {
+      alt: '黑底告示图片，写着「陸月拾肆日 黒部班 始動」（6月14日 黑部班启动）',
+    },
+    firstDjing: {
+      alt: 'SoundCloud 播放器：First DJing / Galaxy Studio',
     },
   },
   placeholders: {
@@ -69,6 +97,15 @@ const ko: ArtworksDict = {
     bubbles: {
       title: '기포 빼기',
       description: '보호 필름을 붙였을 때 생기는 기포를 커서로 밀어내 빼는 체험형 실험 페이지.',
+    },
+    studyLog: {
+      alt: '학습 기록 앱의 주간 리포트 스크린샷 (2022년 7월 19일~25일)',
+    },
+    kurobeHan: {
+      alt: '검은 바탕에 「陸月拾肆日 黒部班 始動」(6월 14일 구로베 반 시동)이라고 적힌 공지 이미지',
+    },
+    firstDjing: {
+      alt: 'SoundCloud 플레이어: First DJing / Galaxy Studio',
     },
   },
   placeholders: {
