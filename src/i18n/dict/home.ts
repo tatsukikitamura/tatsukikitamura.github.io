@@ -4,7 +4,6 @@ const ja = {
   title: 'ポートフォリオ',
   description:
     '北村健紀（Tatsuki Kitamura）のポートフォリオ。早稲田大学教育学部数学科4年。Ruby on Rails / React / SwiftUI を中心に Web・iOS アプリ開発、AtCoder（Algorithm 茶 / Heuristic 青）に取り組んでいます。',
-  status: 'ONLINE — TOKYO',
   iAm: 'I am a',
   roles: ['Software Engineer', 'Web Developer', 'Competitive Programmer'],
   buttons: {
@@ -12,7 +11,7 @@ const ja = {
     experience: 'experience',
     artworks: 'artworks',
   },
-  featuredHeading: '━━━ FEATURED WORK ━━━',
+  featuredHeading: '主な制作物',
   featured: {
     yamatomo: {
       title: 'Yamatomo',
@@ -31,7 +30,7 @@ const ja = {
     },
     mbti: { title: 'MBTI × AI', sub: '物語形式の MBTI 診断 × 生成AI。', kind: 'Web App / LLM' },
   },
-  allProjects: '$ ls projects/ --all →',
+  allProjects: 'すべてのプロジェクト →',
 };
 
 type HomeDict = typeof ja;
@@ -40,7 +39,6 @@ const en: HomeDict = {
   title: 'Portfolio',
   description:
     'Portfolio of Tatsuki Kitamura, a fourth-year mathematics student at Waseda University. I build web and iOS apps with Ruby on Rails, React and SwiftUI, and compete on AtCoder (Algorithm brown / Heuristic blue).',
-  status: 'ONLINE — TOKYO',
   iAm: 'I am a',
   roles: ['Software Engineer', 'Web Developer', 'Competitive Programmer'],
   buttons: {
@@ -48,7 +46,7 @@ const en: HomeDict = {
     experience: 'experience',
     artworks: 'artworks',
   },
-  featuredHeading: '━━━ FEATURED WORK ━━━',
+  featuredHeading: 'Selected work',
   featured: {
     yamatomo: {
       title: 'Yamatomo',
@@ -71,14 +69,13 @@ const en: HomeDict = {
       kind: 'Web App / LLM',
     },
   },
-  allProjects: '$ ls projects/ --all →',
+  allProjects: 'All projects →',
 };
 
 const zh: HomeDict = {
   title: '作品集',
   description:
     '北村健纪（Tatsuki Kitamura）的作品集。早稻田大学教育学部数学系四年级。以 Ruby on Rails / React / SwiftUI 为主进行 Web 与 iOS 应用开发，并参与 AtCoder（Algorithm 棕色 / Heuristic 蓝色）。',
-  status: 'ONLINE — TOKYO',
   iAm: '我是',
   roles: ['软件工程师', 'Web 开发者', '竞技程序员'],
   buttons: {
@@ -86,7 +83,7 @@ const zh: HomeDict = {
     experience: '经历',
     artworks: '作品',
   },
-  featuredHeading: '━━━ 精选作品 ━━━',
+  featuredHeading: '代表作品',
   featured: {
     yamatomo: {
       title: 'Yamatomo',
@@ -105,14 +102,13 @@ const zh: HomeDict = {
     },
     mbti: { title: 'MBTI × AI', sub: '故事形式的 MBTI 测试 × 生成式 AI。', kind: 'Web App / LLM' },
   },
-  allProjects: '$ ls projects/ --all →',
+  allProjects: '全部项目 →',
 };
 
 const ko: HomeDict = {
   title: '포트폴리오',
   description:
     '키타무라 타츠키(Tatsuki Kitamura)의 포트폴리오. 와세다대학교 교육학부 수학과 4학년. Ruby on Rails / React / SwiftUI를 중심으로 웹·iOS 앱 개발과 AtCoder(Algorithm 갈색 / Heuristic 파랑)에 힘쓰고 있습니다.',
-  status: 'ONLINE — TOKYO',
   iAm: '저는',
   roles: ['소프트웨어 엔지니어', '웹 개발자', '경쟁 프로그래머'],
   buttons: {
@@ -120,7 +116,7 @@ const ko: HomeDict = {
     experience: '경력',
     artworks: '아트워크',
   },
-  featuredHeading: '━━━ 대표 작업 ━━━',
+  featuredHeading: '대표 작업',
   featured: {
     yamatomo: {
       title: 'Yamatomo',
@@ -143,7 +139,7 @@ const ko: HomeDict = {
       kind: 'Web App / LLM',
     },
   },
-  allProjects: '$ ls projects/ --all →',
+  allProjects: '모든 프로젝트 →',
 };
 
 const home: Record<Locale, HomeDict> = { ja, en, zh, ko };

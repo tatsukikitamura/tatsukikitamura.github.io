@@ -19,8 +19,12 @@ const variants = Object.fromEntries(
       id="not-found"
       data-variants={JSON.stringify(variants)}
     >
-      <h1 class="mb-4 text-3xl font-bold text-gray-900" data-key="heading">{t.notFound.heading}</h1>
-      <p class="mb-8 text-sm text-gray-500" data-key="message">{t.notFound.message}</p>
+      <h1 class="mb-4 text-3xl font-bold text-gray-900 dark:text-gray-100" data-key="heading">
+        {t.notFound.heading}
+      </h1>
+      <p class="mb-8 text-sm text-gray-500 dark:text-gray-400" data-key="message">
+        {t.notFound.message}
+      </p>
       <a
         href="/"
         class="inline-block rounded-lg px-5 py-2 text-sm font-medium text-white transition-colors"

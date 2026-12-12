@@ -55,6 +55,19 @@ const xDefault = `${ORIGIN}${localizePath(basePath, DEFAULT_LOCALE)}`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      // Apply the theme before first paint to avoid a light flash.
+      (() => {
+        let dark;
+        try {
+          const stored = localStorage.getItem('theme');
+          dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch {
+          dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={t.author} />
@@ -146,7 +159,7 @@ const xDefault = `${ORIGIN}${localizePath(basePath, DEFAULT_LOCALE)}`;
   <body>
     {
       frame ? (
-        <div class="flex min-h-screen flex-col bg-white">
+        <div class="flex min-h-screen flex-col bg-white dark:bg-gray-950">
           <Header />
           <main class="flex-1">
             <slot />

@@ -19,32 +19,31 @@ const ja = {
   badge: '公共交通オープンデータチャレンジ2025',
   period: '2025年10月〜現在（個人開発）',
   overview: {
-    hook: '「今の時間は平常通りです」...その言葉を信じて遅刻したことはありませんか？',
     // rich
-    body: '既存の乗換案内は「現在」の遅延しか教えてくれません。本アプリは、 <strong>未来の遅延リスクを予測</strong> し、「絶対に遅刻できない人」を安全に目的地まで送り届けるルート検索アプリです。 数ヶ月分のリアルタイム運行データを蓄積・解析し、統計的リスクを可視化します。',
+    body: '既存の乗換案内は現在の遅延しか分からないので、<strong>未来の遅延リスク</strong>を予測するルート検索アプリを作った。数ヶ月分のリアルタイム運行データを集めて解析し、ルートごとの遅延リスクを出している。',
   },
   features: {
-    heading: '主な機能・技術的工夫',
+    heading: '主な機能',
     cards: [
       {
-        title: '1. 独自グラフ探索エンジン（フルスクラッチ実装）',
-        body: '既存APIに頼らず、Dijkstra法を応用した経路探索エンジンを独自に実装。',
+        title: '1. 経路探索エンジン',
+        body: '欲しい探索が既存の API ではできなかったので、Dijkstra 法をもとに経路探索を自分で実装した。',
         items: [
-          '<strong>可変トランスファーバッファ</strong>: 乗り換え時間を動的に変化させ、リスク許容度に応じたルートを提示',
-          '<strong>ペナルティ法による迂回路探索</strong>: 主要ルートにペナルティを与え、物理的に異なる代替ルートを強制的に導出',
+          '<strong>可変トランスファーバッファ</strong>: 乗り換えにかける時間を変えて探索し、遅延をどこまで許容するかに応じたルートを出す',
+          '<strong>ペナルティ法</strong>: 似たルートばかり出ないように、一度出たルートにペナルティを付けて探索し直し、物理的に違う代替ルートを出す',
         ],
       },
       {
-        title: '2. 未来の遅延リスク予測',
-        body: 'ODPT API等から収集した数ヶ月分の運行データを蓄積・解析。',
+        title: '2. 遅延リスクの予測',
+        body: 'ODPT API などから運行データを10分ごとに集めて蓄積し、数ヶ月分を解析している。',
         items: [
-          '「金曜日18時台のXX線は遅延確率が30%高い」といった傾向を統計的に導出',
-          '現在正常運行でも、将来のリスクが高い場合は警告を表示',
+          '曜日・時間帯・路線ごとの遅延の傾向を統計的に出す（例：「金曜18時台の XX 線は遅延確率が30%高い」）',
+          '今は平常運行でも、過去の傾向から遅延しやすいルートには警告を出す',
         ],
       },
       {
         title: '3. AIコンシェルジュ',
-        body: 'GPT-4o-miniを統合し、数値データだけでは伝わらない定性的なアドバイス（例：「イベント終了後の混雑回避」）を提供。',
+        body: '数値だけでは伝わらない情報（例：イベント終了後の混雑）もあるので、GPT-4o-mini で文章のアドバイスを出すようにした。',
         items: [],
       },
     ] as FeatureCard[],
@@ -62,31 +61,31 @@ const en: OpendataDict = {
   badge: 'Public Transportation Open Data Challenge 2025',
   period: 'Oct 2025 — present (personal project)',
   overview: {
-    hook: '"Trains are running normally right now"... Have you ever trusted those words and ended up late?',
-    body: 'Existing transit apps only tell you about "current" delays. This app <strong>predicts future delay risk</strong> and gets people who "absolutely cannot be late" to their destination safely. It accumulates and analyses months of real-time operation data to visualise statistical risk.',
+    // rich
+    body: 'Existing route planners only show current delays, so I built a route search app that predicts <strong>future delay risk</strong>. It collects and analyses months of real-time operation data and shows a delay risk for each route.',
   },
   features: {
-    heading: 'Key features and technical highlights',
+    heading: 'Key features',
     cards: [
       {
-        title: '1. Custom graph search engine (built from scratch)',
-        body: "Instead of relying on existing APIs, I implemented my own route search engine based on Dijkstra's algorithm.",
+        title: '1. Route search engine',
+        body: 'Existing APIs couldn’t do the kind of search I needed, so I implemented route search myself, based on Dijkstra’s algorithm.',
         items: [
-          "<strong>Variable transfer buffer</strong>: transfer times change dynamically, so routes are proposed according to the user's risk tolerance",
-          '<strong>Penalty-based detour search</strong>: penalties are applied to the main route to force physically different alternative routes to be derived',
+          '<strong>Variable transfer buffer</strong>: searches with different transfer times, giving routes that match how much delay you can tolerate',
+          '<strong>Penalty method</strong>: to avoid near-identical routes, routes already found get a penalty and the search runs again, producing physically different alternatives',
         ],
       },
       {
-        title: '2. Future delay risk prediction',
-        body: 'Months of operation data collected from the ODPT API and other sources are accumulated and analysed.',
+        title: '2. Delay risk prediction',
+        body: 'Operation data from the ODPT API and other sources is collected every 10 minutes, and several months of it are analysed.',
         items: [
-          'Statistically derives trends such as "the XX Line is 30% more likely to be delayed around 18:00 on Fridays"',
-          'Shows a warning when future risk is high, even if service is currently normal',
+          'Works out delay trends by day, time and line (e.g. “the XX Line is 30% more likely to be delayed around 18:00 on Fridays”)',
+          'Shows a warning on routes that tend to get delayed, even if service is normal right now',
         ],
       },
       {
         title: '3. AI concierge',
-        body: 'Integrates GPT-4o-mini to provide qualitative advice that numbers alone cannot convey (e.g. "avoiding the crowds after an event ends").',
+        body: 'Some things don’t come across in numbers (e.g. crowds after an event ends), so GPT-4o-mini adds written advice.',
         items: [],
       },
     ],
@@ -102,31 +101,31 @@ const zh: OpendataDict = {
   badge: '公共交通开放数据挑战赛2025',
   period: '2025年10月〜至今（个人开发）',
   overview: {
-    hook: '“目前运行正常”……你是否曾因为相信这句话而迟到？',
-    body: '现有的换乘查询只能告诉你“当前”的延误情况。本应用<strong>预测未来的延误风险</strong>，把“绝对不能迟到的人”安全送达目的地。通过积累并分析数月的实时运行数据，将统计风险可视化。',
+    // rich
+    body: '现有的换乘查询只能显示当前的延误，所以做了一个预测<strong>未来延误风险</strong>的路线搜索应用。收集并分析几个月的实时运行数据，为每条路线给出延误风险。',
   },
   features: {
-    heading: '主要功能・技术亮点',
+    heading: '主要功能',
     cards: [
       {
-        title: '1. 自研图搜索引擎（从零实现）',
-        body: '不依赖现有 API，自行实现了基于 Dijkstra 算法改进的路径搜索引擎。',
+        title: '1. 路径搜索引擎',
+        body: '现成的 API 做不到我想要的搜索方式，所以基于 Dijkstra 算法自己实现了路径搜索。',
         items: [
-          '<strong>可变换乘缓冲</strong>: 动态调整换乘时间，根据风险容忍度提供相应路线',
-          '<strong>基于惩罚法的绕行路线搜索</strong>: 对主要路线施加惩罚，强制推导出物理上不同的备选路线',
+          '<strong>可变换乘缓冲</strong>：用不同的换乘时间进行搜索，给出符合可接受延误程度的路线',
+          '<strong>惩罚法</strong>：为了避免只出现相似的路线，给已找到的路线加上惩罚后重新搜索，得出物理上不同的备选路线',
         ],
       },
       {
-        title: '2. 未来延误风险预测',
-        body: '积累并分析从 ODPT API 等收集的数月运行数据。',
+        title: '2. 延误风险预测',
+        body: '每 10 分钟从 ODPT API 等收集并积累运行数据，分析几个月的数据。',
         items: [
-          '统计推导出“周五 18 点时段的 XX 线延误概率高出 30%”之类的趋势',
-          '即使当前运行正常，若未来风险较高也会显示警告',
+          '按星期、时段、线路统计延误趋势（例：“周五 18 点左右 XX 线的延误概率高 30%”）',
+          '即使现在正常运行，对根据过去趋势容易延误的路线也会显示警告',
         ],
       },
       {
-        title: '3. AI 礼宾服务',
-        body: '集成 GPT-4o-mini，提供仅凭数值数据无法传达的定性建议（例如：“避开活动结束后的拥挤”）。',
+        title: '3. AI 顾问',
+        body: '有些信息光靠数字传达不了（例：活动结束后的拥挤），所以用 GPT-4o-mini 给出文字建议。',
         items: [],
       },
     ],
@@ -142,31 +141,31 @@ const ko: OpendataDict = {
   badge: '공공교통 오픈데이터 챌린지 2025',
   period: '2025년 10월〜현재 (개인 개발)',
   overview: {
-    hook: '"지금 시간대는 정상 운행 중입니다"... 그 말을 믿고 지각한 적은 없으신가요?',
-    body: '기존 환승 안내는 "현재"의 지연밖에 알려 주지 않습니다. 이 앱은 <strong>미래의 지연 리스크를 예측</strong>하여 "절대 지각할 수 없는 사람"을 목적지까지 안전하게 데려다주는 경로 검색 앱입니다. 수개월분의 실시간 운행 데이터를 축적·분석하여 통계적 리스크를 시각화합니다.',
+    // rich
+    body: '기존 환승 안내는 현재 지연만 알려 주기 때문에, <strong>미래의 지연 위험</strong>을 예측하는 경로 검색 앱을 만들었다. 몇 달 치 실시간 운행 데이터를 모아 분석하고, 경로마다 지연 위험을 보여 준다.',
   },
   features: {
-    heading: '주요 기능·기술적 고민',
+    heading: '주요 기능',
     cards: [
       {
-        title: '1. 자체 그래프 탐색 엔진 (풀 스크래치 구현)',
-        body: '기존 API에 의존하지 않고, Dijkstra 알고리즘을 응용한 경로 탐색 엔진을 직접 구현.',
+        title: '1. 경로 탐색 엔진',
+        body: '원하는 탐색 방식을 기존 API로는 할 수 없어서, Dijkstra 법을 바탕으로 경로 탐색을 직접 구현했다.',
         items: [
-          '<strong>가변 환승 버퍼</strong>: 환승 시간을 동적으로 변화시켜 리스크 허용도에 맞는 경로를 제시',
-          '<strong>페널티 기법에 의한 우회 경로 탐색</strong>: 주요 경로에 페널티를 부여하여 물리적으로 다른 대체 경로를 강제로 도출',
+          '<strong>가변 환승 버퍼</strong>: 환승 시간을 바꿔 가며 탐색해, 지연을 어느 정도 허용할지에 맞는 경로를 낸다',
+          '<strong>페널티 법</strong>: 비슷한 경로만 나오지 않도록, 이미 나온 경로에 페널티를 주고 다시 탐색해 물리적으로 다른 대체 경로를 낸다',
         ],
       },
       {
-        title: '2. 미래의 지연 리스크 예측',
-        body: 'ODPT API 등에서 수집한 수개월분의 운행 데이터를 축적·분석.',
+        title: '2. 지연 위험 예측',
+        body: 'ODPT API 등에서 운행 데이터를 10분마다 모아 쌓고, 몇 달 치를 분석한다.',
         items: [
-          '"금요일 18시대의 XX선은 지연 확률이 30% 높다" 같은 경향을 통계적으로 도출',
-          '현재 정상 운행 중이라도 미래의 리스크가 높으면 경고를 표시',
+          '요일·시간대·노선별 지연 경향을 통계적으로 구한다(예: “금요일 18시대 XX선은 지연 확률이 30% 높다”)',
+          '지금은 정상 운행이라도 과거 경향상 지연되기 쉬운 경로에는 경고를 표시한다',
         ],
       },
       {
         title: '3. AI 컨시어지',
-        body: 'GPT-4o-mini를 통합하여, 수치 데이터만으로는 전달되지 않는 정성적인 조언(예: "이벤트 종료 후의 혼잡 회피")을 제공.',
+        body: '숫자만으로는 전달되지 않는 정보(예: 이벤트 종료 후 혼잡)도 있어서, GPT-4o-mini로 글로 된 조언을 덧붙였다.',
         items: [],
       },
     ],

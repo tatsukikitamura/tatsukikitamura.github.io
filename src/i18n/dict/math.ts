@@ -69,10 +69,10 @@ const ja = {
     ],
   },
   tech: {
-    heading: '使用技術と実装上の工夫',
+    heading: '使用技術と実装',
     // rich
     items: [
-      '• <strong>KaTeX</strong> による数式組版と <strong>markdown-it</strong> での執筆で、論文レベルの数式を破綻なく表示',
+      '• 数式は <strong>KaTeX</strong> で組版し、本文は <strong>markdown-it</strong> で Markdown から変換している',
       '• ハッシュルータの SPA だが、ビルド時に公開ページごとに静的 HTML（本文・title・説明・正規 URL）と sitemap を書き出し、検索エンジンにページ単位で載るようにした',
       '• 卒業論文の命題は Lean 4 の証明と結び付け、<code>sorry</code> のない宣言だけをカードとして本文に自動で差し込む',
     ],
@@ -145,9 +145,9 @@ const en: MathDict = {
     ],
   },
   tech: {
-    heading: 'Tech stack and implementation notes',
+    heading: 'Tech and implementation',
     items: [
-      '• Equations typeset with <strong>KaTeX</strong> and written in <strong>markdown-it</strong>, so paper-grade mathematics renders without breaking',
+      '• Formulas are typeset with <strong>KaTeX</strong>, and the text is converted from Markdown with <strong>markdown-it</strong>',
       '• A hash-routed SPA that writes a static HTML page (body, title, description, canonical URL) for every public page and a sitemap at build time, so each page can be indexed by search engines',
       '• Propositions in the thesis are linked to Lean 4 proofs; only declarations without <code>sorry</code> are inserted into the text as cards',
     ],
@@ -215,9 +215,9 @@ const zh: MathDict = {
     ],
   },
   tech: {
-    heading: '使用技术与实现上的巧思',
+    heading: '使用技术与实现',
     items: [
-      '• 用 <strong>KaTeX</strong> 排版公式、用 <strong>markdown-it</strong> 撰写，论文级别的数学公式也能完整无误地显示',
+      '• 公式用 <strong>KaTeX</strong> 排版，正文用 <strong>markdown-it</strong> 从 Markdown 转换',
       '• 虽然是哈希路由的 SPA，但在构建时为每个公开页面生成静态 HTML（正文、title、描述、规范 URL）和 sitemap，使每个页面都能被搜索引擎收录',
       '• 毕业论文中的命题与 Lean 4 的证明相连，只有不含 <code>sorry</code> 的声明才会作为卡片自动插入正文',
     ],
@@ -286,9 +286,9 @@ const ko: MathDict = {
     ],
   },
   tech: {
-    heading: '사용 기술과 구현상의 고민',
+    heading: '사용 기술과 구현',
     items: [
-      '• <strong>KaTeX</strong>에 의한 수식 조판과 <strong>markdown-it</strong>을 이용한 집필로, 논문 수준의 수식을 깨짐 없이 표시',
+      '• 수식은 <strong>KaTeX</strong>로 조판하고, 본문은 <strong>markdown-it</strong>으로 Markdown에서 변환한다',
       '• 해시 라우터 SPA이지만, 빌드 시 공개 페이지마다 정적 HTML(본문·title·설명·정규 URL)과 sitemap을 생성해 페이지 단위로 검색 엔진에 실리도록 함',
       '• 졸업 논문의 명제를 Lean 4 증명과 연결하고, <code>sorry</code>가 없는 선언만 카드로 본문에 자동 삽입',
     ],

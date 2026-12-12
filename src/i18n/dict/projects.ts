@@ -14,7 +14,7 @@ const ja = {
       id: 'yamatomo',
       title: 'Yamatomo（登山コミュニティアプリ）',
       description:
-        '登山者同士が繋がれるコミュニティアプリ。iOSアプリ（SwiftUI + Firebase）とWeb版（React + Firebase）を並行開発。山ごとのベースキャンプやAIによるコミュニティ生成など、登山特化の体験を提供。',
+        '登山者向けのコミュニティアプリをチームで開発している。iOS版（SwiftUI）とWeb版（React）で同じ機能を使えるように、どちらも同じ Firebase のバックエンドにつないでいる。機能は山ごとの固定チャンネル（ベースキャンプ）、コミュニティ、チャット、山マップなど。',
       period: '2026年4月〜現在（チーム開発）',
       tags: ['SwiftUI', 'React', 'TypeScript', 'Firebase', 'OpenAI API'],
       featured: true,
@@ -24,8 +24,8 @@ const ja = {
       id: 'atcoder',
       title: 'AtCoder（競技プログラミング）',
       description:
-        'Algorithm 茶色・Heuristic 青色ランク（最高レート1603）到達。直近AHCにて78位・黄色パフォーマンスを記録。約2年継続的に取り組み中。',
-      period: '2024年4月〜2026年1月（継続中）',
+        'Python と C++ で参加している。Algorithm 部門は茶色、Heuristic 部門は青色（最高レート1603）。AHC で78位（黄色パフォーマンス）を取った。解けなかった問題は、解説を読んだあと自分で実装し直している。',
+      period: '2024年4月〜現在',
       tags: ['Python', 'C++', 'アルゴリズム'],
       featured: true,
       link: '/projects/atcoder',
@@ -34,7 +34,7 @@ const ja = {
       id: 'math',
       title: 'Burgers 方程式の進行波解の安定性（卒業研究）',
       description:
-        '粘性 Burgers 方程式の進行波解（衝撃波層）の漸近安定性を、Hopf–Cole 変換による線形化を通じて減衰率まで精密に評価する卒業研究。卒業論文・講義ノート・補足証明・動く可視化を公開する数学サイト。KaTeX で数式を組版し、論文の翻訳資料はクライアント暗号化で保護。',
+        '卒業研究で粘性 Burgers 方程式の進行波解の安定性を扱っているので、卒業論文・講義ノート・参考文献の解説を一つのサイトにまとめた。卒業論文の定理・命題は Lean 4 で証明している。サイトはハッシュルータの SPA なので、検索エンジンにページ単位で載るように、ビルド時にページごとの静的 HTML と sitemap を書き出している。',
       period: '2026年5月〜現在（個人開発・卒業研究）',
       tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
       featured: true,
@@ -44,7 +44,7 @@ const ja = {
       id: 'mbti-app',
       title: 'MBTI × 生成AI体験アプリ',
       description:
-        'MBTI診断と生成AIを組み合わせた体験型Webアプリ。物語形式の診断モードで、無意識の価値観を引き出す新しいアプローチを実装。',
+        '既存の MBTI 診断は質問同士につながりがなく、回答に迷いやすかったので、AI が生成する物語の中で選択肢を選んでいく「物語モード」を作った。診断結果は回答と物語の内容の両方から出している。Rails で作り、企画から公開まで一人で担当した。',
       period: '2024年6月〜2024年8月（3ヵ月）',
       tags: ['Ruby on Rails', 'OpenAI API', 'Redis', 'Heroku'],
       featured: true,
@@ -54,7 +54,7 @@ const ja = {
       id: 'opendata',
       title: 'ノー遅延乗り換え（Open Data Challenge 2025）',
       description:
-        '未来の遅延リスクを予測し、「絶対に遅刻できない人」を安全に目的地まで送り届けるルート検索アプリ。公共交通オープンデータチャレンジ2025出品作品。',
+        '既存の乗換案内は今の遅延しか分からないので、数ヶ月分の運行データを集めて路線・時間帯ごとの遅延の傾向を出し、ルートごとに遅延リスクを表示するようにした。経路探索は既存の API を使わず、Dijkstra 法で実装した。公共交通オープンデータチャレンジ2025に出品。',
       period: '2025年10月〜現在（個人開発）',
       tags: ['Python (FastAPI)', 'Vite + Vanilla JS', 'PostgreSQL', 'OpenAI API'],
       featured: false,
@@ -77,7 +77,7 @@ const en: ProjectsDict = {
       id: 'yamatomo',
       title: 'Yamatomo (Hiking community app)',
       description:
-        'A community app that connects hikers. An iOS app (SwiftUI + Firebase) and a web version (React + Firebase) developed in parallel, with hiking-specific experiences such as per-mountain base camps and AI-generated communities.',
+        'A community app for hikers that I’m building with a team. The iOS app (SwiftUI) and the web app (React) both connect to the same Firebase backend so they offer the same features. It has a fixed channel for each mountain (Base Camp), communities, chat and a mountain map.',
       period: 'Apr 2026 — present (team project)',
       tags: ['SwiftUI', 'React', 'TypeScript', 'Firebase', 'OpenAI API'],
       featured: true,
@@ -87,8 +87,8 @@ const en: ProjectsDict = {
       id: 'atcoder',
       title: 'AtCoder (Competitive programming)',
       description:
-        'Reached brown in Algorithm and blue in Heuristic (max rating 1603). Placed 78th with a yellow performance in a recent AHC. About two years of continuous practice.',
-      period: 'Apr 2024 — Jan 2026 (ongoing)',
+        'I compete in Python and C++. Algorithm: brown. Heuristic: blue (peak rating 1603). Placed 78th in an AHC with a yellow performance. When I can’t solve a problem, I read the editorial and then implement it again myself.',
+      period: 'Apr 2024 — present',
       tags: ['Python', 'C++', 'Algorithms'],
       featured: true,
       link: '/projects/atcoder',
@@ -97,7 +97,7 @@ const en: ProjectsDict = {
       id: 'math',
       title: 'Stability of travelling-wave solutions of the Burgers equation (graduation research)',
       description:
-        'Graduation research estimating the asymptotic stability of travelling-wave (shock-layer) solutions of the viscous Burgers equation, down to the decay rate, via linearization through the Hopf–Cole transform. A public maths site with the thesis, lecture notes, detailed proofs and interactive visualisations, typeset with KaTeX. Paper translations remain protected by client-side encryption.',
+        'My graduation research is on the stability of travelling wave solutions to the viscous Burgers equation, so I put the thesis, lecture notes and commentary on the references on one site. The theorems and propositions in the thesis are proved in Lean 4. The site is a hash-routed SPA, so to get each page indexed by search engines, the build writes out static HTML for every page plus a sitemap.',
       period: 'May 2026 — present (solo project / graduation research)',
       tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
       featured: true,
@@ -107,7 +107,7 @@ const en: ProjectsDict = {
       id: 'mbti-app',
       title: 'MBTI × Generative AI experience app',
       description:
-        'An interactive web app combining MBTI typing with generative AI. Its story-driven diagnosis mode takes a new approach to drawing out unconscious values.',
+        'Existing MBTI tests ask unrelated questions one after another, which makes them hard to answer, so I built a “story mode” where you make choices inside a story the AI generates. The result is based on both your answers and the story. Built with Rails; I did everything from planning to launch on my own.',
       period: 'Jun 2024 — Aug 2024 (3 months)',
       tags: ['Ruby on Rails', 'OpenAI API', 'Redis', 'Heroku'],
       featured: true,
@@ -117,7 +117,7 @@ const en: ProjectsDict = {
       id: 'opendata',
       title: 'No-Delay Transit (Open Data Challenge 2025)',
       description:
-        'A route-search app that predicts future delay risk and gets people who absolutely cannot be late to their destination safely. Submitted to the Public Transportation Open Data Challenge 2025.',
+        'Existing route planners only show current delays, so I collected several months of operation data, worked out delay trends by line and time of day, and show a delay risk for each route. Routing uses my own Dijkstra implementation instead of an existing API. Entered in the Public Transportation Open Data Challenge 2025.',
       period: 'Oct 2025 — present (solo project)',
       tags: ['Python (FastAPI)', 'Vite + Vanilla JS', 'PostgreSQL', 'OpenAI API'],
       featured: false,
@@ -138,7 +138,7 @@ const zh: ProjectsDict = {
       id: 'yamatomo',
       title: 'Yamatomo（登山社区应用）',
       description:
-        '连接登山者的社区应用。iOS 应用（SwiftUI + Firebase）与 Web 版（React + Firebase）并行开发。提供按山分设的大本营、AI 自动生成社区等登山专属体验。',
+        '和团队一起开发的登山者社区应用。为了让 iOS 版（SwiftUI）和 Web 版（React）拥有相同的功能，两者都连接同一个 Firebase 后端。功能包括每座山的固定频道（Base Camp）、社区、聊天和山地地图等。',
       period: '2026年4月〜至今（团队开发）',
       tags: ['SwiftUI', 'React', 'TypeScript', 'Firebase', 'OpenAI API'],
       featured: true,
@@ -148,8 +148,8 @@ const zh: ProjectsDict = {
       id: 'atcoder',
       title: 'AtCoder（竞技编程）',
       description:
-        'Algorithm 达到棕色、Heuristic 达到蓝色段位（最高 rating 1603）。在最近的 AHC 中取得第 78 名、黄色 performance。持续参与约两年。',
-      period: '2024年4月〜2026年1月（持续中）',
+        '使用 Python 和 C++ 参赛。Algorithm 部门为茶色，Heuristic 部门为蓝色（最高评分 1603）。在 AHC 中获得第 78 名（黄色表现分）。没解出来的题目，读完题解后会自己重新实现一遍。',
+      period: '2024年4月〜至今',
       tags: ['Python', 'C++', '算法'],
       featured: true,
       link: '/projects/atcoder',
@@ -158,7 +158,7 @@ const zh: ProjectsDict = {
       id: 'math',
       title: 'Burgers 方程行波解的稳定性（毕业研究）',
       description:
-        '通过 Hopf–Cole 变换进行线性化，对粘性 Burgers 方程行波解（激波层）的渐近稳定性进行精确到衰减率的评估的毕业研究。公开毕业论文、讲义笔记、详细证明与交互可视化的数学网站，采用 KaTeX 排版公式。论文翻译资料仍通过客户端加密保护。',
+        '毕业研究的课题是粘性 Burgers 方程行波解的稳定性，所以把毕业论文、讲义笔记和参考文献解说整理到了一个网站上。毕业论文中的定理和命题用 Lean 4 证明。网站是哈希路由的 SPA，为了让每个页面都能被搜索引擎收录，构建时会为每个页面输出静态 HTML 和 sitemap。',
       period: '2026年5月〜至今（个人开发・毕业研究）',
       tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
       featured: true,
@@ -168,7 +168,7 @@ const zh: ProjectsDict = {
       id: 'mbti-app',
       title: 'MBTI × 生成式 AI 体验应用',
       description:
-        '将 MBTI 测试与生成式 AI 结合的体验型 Web 应用。通过故事形式的测试模式，实现了引出潜意识价值观的全新方式。',
+        '现有的 MBTI 测试题目之间没有关联，回答时容易犹豫，所以做了“故事模式”：在 AI 生成的故事中不断做选择。诊断结果综合回答和故事内容得出。用 Rails 开发，从策划到上线都由我一人完成。',
       period: '2024年6月〜2024年8月（3个月）',
       tags: ['Ruby on Rails', 'OpenAI API', 'Redis', 'Heroku'],
       featured: true,
@@ -178,7 +178,7 @@ const zh: ProjectsDict = {
       id: 'opendata',
       title: '零延误换乘（Open Data Challenge 2025）',
       description:
-        '预测未来的延误风险，把“绝对不能迟到的人”安全送达目的地的路线搜索应用。公共交通开放数据挑战赛 2025 参赛作品。',
+        '现有的换乘查询只能显示当前的延误，所以收集了几个月的运行数据，统计出各线路、各时段的延误趋势，并为每条路线显示延误风险。路径搜索没有使用现成的 API，而是自己实现了 Dijkstra 算法。参加了公共交通开放数据挑战赛 2025。',
       period: '2025年10月〜至今（个人开发）',
       tags: ['Python (FastAPI)', 'Vite + Vanilla JS', 'PostgreSQL', 'OpenAI API'],
       featured: false,
@@ -199,7 +199,7 @@ const ko: ProjectsDict = {
       id: 'yamatomo',
       title: 'Yamatomo (등산 커뮤니티 앱)',
       description:
-        '등산객끼리 연결되는 커뮤니티 앱. iOS 앱(SwiftUI + Firebase)과 웹 버전(React + Firebase)을 병행 개발. 산별 베이스캠프, AI를 통한 커뮤니티 생성 등 등산에 특화된 경험을 제공.',
+        '팀으로 개발하고 있는 등산자 커뮤니티 앱. iOS 앱(SwiftUI)과 웹(React)에서 같은 기능을 쓸 수 있도록 둘 다 같은 Firebase 백엔드에 연결했다. 산마다 있는 고정 채널(베이스캠프), 커뮤니티, 채팅, 산 지도 등의 기능이 있다.',
       period: '2026년 4월〜현재 (팀 개발)',
       tags: ['SwiftUI', 'React', 'TypeScript', 'Firebase', 'OpenAI API'],
       featured: true,
@@ -209,8 +209,8 @@ const ko: ProjectsDict = {
       id: 'atcoder',
       title: 'AtCoder (경쟁 프로그래밍)',
       description:
-        'Algorithm 갈색·Heuristic 파랑 랭크(최고 레이팅 1603) 도달. 최근 AHC에서 78위·노랑 퍼포먼스 기록. 약 2년간 꾸준히 참여 중.',
-      period: '2024년 4월〜2026년 1월 (진행 중)',
+        'Python과 C++로 참가하고 있다. Algorithm 부문은 갈색, Heuristic 부문은 파란색(최고 레이트 1603). AHC에서 78위(노란색 퍼포먼스)를 기록했다. 못 푼 문제는 해설을 읽은 뒤 직접 다시 구현한다.',
+      period: '2024년 4월〜현재',
       tags: ['Python', 'C++', '알고리즘'],
       featured: true,
       link: '/projects/atcoder',
@@ -219,7 +219,7 @@ const ko: ProjectsDict = {
       id: 'math',
       title: 'Burgers 방정식 진행파 해의 안정성 (졸업 연구)',
       description:
-        '점성 Burgers 방정식의 진행파 해(충격파층)의 점근 안정성을 Hopf–Cole 변환에 의한 선형화를 통해 감쇠율까지 정밀하게 평가하는 졸업 연구. 졸업 논문·강의 노트·상세한 증명·인터랙티브 시각화를 공개하는 수학 사이트. KaTeX로 수식을 조판하고 논문 번역 자료는 클라이언트 측 암호화로 보호한다.',
+        '졸업 연구 주제가 점성 Burgers 방정식의 진행파 해의 안정성이라서, 졸업 논문·강의 노트·참고 문헌 해설을 한 사이트에 정리했다. 졸업 논문의 정리와 명제는 Lean 4로 증명했다. 사이트가 해시 라우터 SPA라서, 페이지 단위로 검색 엔진에 실리도록 빌드할 때 페이지마다 정적 HTML과 sitemap을 내보낸다.',
       period: '2026년 5월〜현재 (개인 개발·졸업 연구)',
       tags: ['TypeScript', 'Vite', 'KaTeX', 'markdown-it'],
       featured: true,
@@ -229,7 +229,7 @@ const ko: ProjectsDict = {
       id: 'mbti-app',
       title: 'MBTI × 생성형 AI 체험 앱',
       description:
-        'MBTI 진단과 생성형 AI를 결합한 체험형 웹 앱. 이야기 형식의 진단 모드로 무의식적인 가치관을 이끌어내는 새로운 접근을 구현.',
+        '기존 MBTI 검사는 질문끼리 연결이 없어 답하기 망설여지기 쉬워서, AI가 생성하는 이야기 속에서 선택지를 고르는 ‘이야기 모드’를 만들었다. 결과는 답변과 이야기 내용을 함께 반영해 낸다. Rails로 만들었고, 기획부터 공개까지 혼자 맡았다.',
       period: '2024년 6월〜2024년 8월 (3개월)',
       tags: ['Ruby on Rails', 'OpenAI API', 'Redis', 'Heroku'],
       featured: true,
@@ -239,7 +239,7 @@ const ko: ProjectsDict = {
       id: 'opendata',
       title: '노 지연 환승 (Open Data Challenge 2025)',
       description:
-        '미래의 지연 리스크를 예측해 “절대 지각할 수 없는 사람”을 안전하게 목적지까지 데려다주는 경로 검색 앱. 공공교통 오픈데이터 챌린지 2025 출품작.',
+        '기존 환승 안내는 현재 지연만 알려 주기 때문에, 몇 달 치 운행 데이터를 모아 노선·시간대별 지연 경향을 구하고 경로마다 지연 위험을 표시하도록 했다. 경로 탐색은 기존 API를 쓰지 않고 Dijkstra 법으로 직접 구현했다. 공공교통 오픈데이터 챌린지 2025 출품작.',
       period: '2025년 10월〜현재 (개인 개발)',
       tags: ['Python (FastAPI)', 'Vite + Vanilla JS', 'PostgreSQL', 'OpenAI API'],
       featured: false,

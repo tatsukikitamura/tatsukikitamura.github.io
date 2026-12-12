@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* Dark mode is class-based: BaseLayout's inline script and ThemeToggle set
+   `.dark` on <html> (stored choice, else the OS preference). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -18,6 +22,28 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background: #ffffff;
   color: #111827;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background: #030712;
+  color: #f3f4f6;
+}
+
+/* Black-only tech logos from src/lib/techIcons.ts vanish on the dark
+   background, so flip them to white. Keep in sync when adding icons. */
+html.dark
+  img:is(
+    [src$='/openai.svg'],
+    [src$='/nextjs-original.svg'],
+    [src$='/vercel-original.svg'],
+    [src$='/github-original.svg'],
+    [src$='/latex-original.svg']
+  ) {
+  filter: invert(1);
 }
 
 /* Fade-in animations used across pages via animate-fade-in / animate-fade-in-up
