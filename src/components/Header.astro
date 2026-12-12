@@ -13,6 +13,7 @@ const navItems = [
   { to: '/projects', label: t.nav.projects },
   { to: '/experience', label: t.nav.experience },
   { to: '/problem', label: t.nav.problem },
+  { to: '/contact', label: t.nav.contact },
 ];
 ---
 
@@ -41,15 +42,6 @@ const navItems = [
           </li>
         ))
       }
-      <li>
-        <a
-          href={l('/contact')}
-          class="rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors"
-          style="background:#0a66c2"
-        >
-          {t.nav.request}
-        </a>
-      </li>
       <li class="flex items-center gap-2 border-l border-gray-200 pl-2 dark:border-gray-800">
         <ThemeToggle label={t.toggleTheme} />
         <LanguageSwitcher />
@@ -96,14 +88,6 @@ const navItems = [
           </li>
         ))
       }
-      <li>
-        <a
-          href={l('/contact')}
-          class="block text-sm text-gray-600 transition-colors hover:text-[#0a66c2] dark:text-gray-400 dark:hover:text-[#4d9de0]"
-        >
-          {t.nav.request}
-        </a>
-      </li>
     </ul>
   </div>
 </nav>
