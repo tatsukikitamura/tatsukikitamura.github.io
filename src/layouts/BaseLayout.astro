@@ -142,6 +142,16 @@ const xDefault = `${ORIGIN}${localizePath(basePath, DEFAULT_LOCALE)}`;
       href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    {
+      /* Japanese glyphs come from LINE Seed JP (Sora has none). Loaded on ja pages only:
+         its kanji use Japanese forms, so zh/ko keep their OS fonts. */
+      locale === 'ja' && (
+        <link
+          href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap"
+          rel="stylesheet"
+        />
+      )
+    }
 
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-MWZJZWMLW8"></script>
     <script is:inline>
